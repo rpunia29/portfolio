@@ -1,66 +1,19 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rahul Punia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rahul Punia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="shared/base.css">
 <style>
-.home{max-width:616px;margin:auto;padding:64px 24px 80px}
-.home p+p,.home .un+p{margin-top:20px}
-.mk{display:flex;justify-content:space-between;align-items:start;margin-bottom:36px}.mk canvas{width:56px;height:60px}
-.mk button,.u{color:var(--mid);font-size:13px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.24em}.mk button:hover,.u:hover{color:var(--ink)}
-.home h1{display:inline;font-weight:600}
-.nm{color:var(--c);white-space:nowrap;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 35%,transparent)}
-.nm svg{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px}
-.c-brikby{--c:#b4471f}.c-neosophical{--c:#7a3fc4}.c-disha{--c:#2554ca}.c-extractous{--c:#0d7f83}.c-gateway{--c:#a8660a}.c-jobfynder{--c:#c02c6b}
-.dark .c-brikby{--c:#ff9166}.dark .c-neosophical{--c:#c39bff}.dark .c-disha{--c:#8fabff}.dark .c-extractous{--c:#53cfd3}.dark .c-gateway{--c:#f0b454}.dark .c-jobfynder{--c:#ff8ab8}
-.ph{cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-bottom:1px dotted var(--ink);transition:background .15s;line-height:1.3}
-.ph::after{content:"+";display:inline-block;margin-left:3px;font:500 12px/1 var(--mono);color:var(--mid);transition:rotate .25s}
-.ph:hover{background:var(--hi)}.ph[aria-expanded=true]{background:var(--hi)}.ph[aria-expanded=true]::after{rotate:45deg}
-.un{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1)}.un.on{grid-template-rows:1fr}.un>div{overflow:hidden;visibility:hidden;transition:visibility .42s}.un.on>div{visibility:visible}.un .demo{margin:16px 0 4px}
-.dash{margin:44px 0 28px}.home h2{font-weight:450;color:var(--mid);margin-bottom:8px}
-.lst{margin:0 -12px 32px}.lst a,.lst div{display:grid;grid-template-columns:1fr auto;gap:16px;padding:7px 12px;text-decoration:none;transition:color .1s}.lst time{color:var(--mid);font-variant-numeric:tabular-nums}.lst .lit,.lst .lit time{color:var(--bg)}.lst a:focus-visible{outline:0}
-footer{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mid);font-size:13px;align-items:baseline}
-@media(max-width:560px){.home{padding:40px 18px 64px}}
+h1{font-size:16px;line-height:24px;border-left:2px solid var(--orange);margin-left:-16px;padding-left:14px;margin-bottom:12px}main>p{margin-bottom:24px}
+section{padding:24px 0;background:radial-gradient(circle,var(--mid) .8px,transparent 1px) 0 0/8px 3px repeat-x}section h2{margin-bottom:12px}h2 span{font-weight:400;color:var(--c)}h2 a{text-decoration-color:currentColor}
+.pl{display:flex;margin-top:24px}.pl li{flex:1;border:1px solid var(--mid);padding:12px 14px;margin-right:32px;position:relative}.pl li:last-child{margin-right:0}.pl li:not(:last-child)::after{content:"→";position:absolute;right:-25px;top:50%;translate:0 -50%}.pl span{display:block;color:var(--green);font-size:14px}.pl .e span{color:var(--mid)}
+.sm{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px}.sm li{display:grid;grid-template-columns:128px 1fr;gap:12px}
+@media(max-width:860px){.pl{flex-direction:column}.pl li{margin:0 0 28px}.pl li:last-child{margin:0}.pl li:not(:last-child)::after{content:"↓";right:auto;left:14px;top:auto;bottom:-27px;translate:none}.sm{grid-template-columns:minmax(0,1fr)}h1{margin-left:0}}
 </style></head><body>
-<div class="home"><main>
-<div class="mk"><canvas aria-hidden="true"></canvas><button data-theme-toggle>Light or dark</button></div>
-<p>I’m <h1 style="display:inline">Rahul Punia</h1>, a developer and final-year student at IIT Kharagpur.</p>
-</main></div><main class="case" hidden></main>
-<script src="shared/content.js"></script><script src="shared/trains.js"></script><script src="shared/base.js"></script><script src="shared/figs.js"></script>
+<div class="w"></div>
+<script src="shared/content.js"></script><script src="shared/base.js"></script>
 <script>
-{
-const G = { brikby: 'M1 13V6l6-5 6 5v7H9V9H5v4z', neosophical: 'M1 5h2v4H1zM4.5 2h2v10h-2zM8 4h2v6H8zM11.5 6h2v2h-2z', disha: 'M3 1h8v9H3zM4.5 3v3h5V3zM3 13l2-2h4l2 2z', extractous: 'M2 0h6l4 4v10H2zM4 6v1h6V6zM4 9v1h6V9z', gateway: 'M0 6h5v2H0zM6 1h2v12H6zM9 2h5v2H9zM9 6h5v2H9zM9 10h5v2H9z', jobfynder: 'M5 1h4v2h4v9H1V3h4zM6 2v1h2V2z' };
-const nm = (id, t = item(id).name) => `<a class="nm c-${id}" ${CASES[id] ? `href="#${id}" data-open="${id}"` : ''} data-id="${id}"><svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${G[id]}"/></svg><span data-name>${t}</span></a>`;
-const ph = (fig, t) => `<span class="ph" role="button" tabindex="0" aria-expanded="false" data-un="${fig}">${t}</span>`;
-const P = [
-  `I’m <strong style="font-weight:600">${ME.name}</strong>, a developer and final-year student at IIT Kharagpur. I build AI agents and the systems behind them.`,
-  `Right now I’m at ${nm('brikby')}, leading an agent that checks property titles for lenders. It ${ph('deed', 'reads the deeds')}, searches government land records, and backs every finding with evidence. When something crashes, it ${ph('runner', 'picks up where it stopped')}.`,
-  `I also rewrote the platform it lives on, so pages now ${ph('race', 'open in 300 ms')}.`,
-  `Before that I was at ${nm('neosophical')}, building a virtual office and an agent that ${ph('call', 'turns calls into tasks')}.`,
-  `On my own I made ${nm('disha')}, which shows ${ph('map', 'every running train in India')} and has had 1.74 million Google impressions in two months. I also publish ${nm('extractous')}, which ${ph('extract', 'pulls text out of files')}, and wrote an ${nm('gateway')} that ${ph('gateway', 'spreads requests across servers')}.`,
-];
-const main = $('.home main'), mk = $('.mk');
-main.innerHTML = ''; main.append(mk);
-main.insertAdjacentHTML('beforeend', P.map((p, i) => `${i ? `<p>${p}</p>` : `<h1 style="display:block;font-weight:450;line-height:1.6;text-wrap:pretty">${p}</h1><div class="un"><div></div></div>`}${i ? '<div class="un"><div></div></div>' : ''}`).join('') + `
-<hr class="dash"><h2>Work</h2><ul class="lst">${ME.work.map((w) => CASES[w.id] ? `<li><a data-row href="#${w.id}" data-open="${w.id}"><span><span data-name>${w.name}</span></span><time>${w.when}</time></a></li>` : `<li><div><span>${w.name}</span><time>${w.when}</time></div></li>`).join('')}${ME.earlier.map(([n, d]) => `<li><div><span>${n}</span><time>${d}</time></div></li>`).join('')}</ul>
-<h2>Projects</h2><ul class="lst">${ME.projects.map((p) => `<li><a data-row data-id="${p.id}" ${CASES[p.id] ? `href="#${p.id}" data-open="${p.id}"` : `href="${p.url}" target="_blank" rel="noopener"`}><span><span data-name>${p.name}</span>${CASES[p.id] ? '' : ' ↗'}</span><time>${p.when}</time></a></li>`).join('')}</ul>
-<footer><button class="u" data-copy>${ME.email}</button>${ME.links.map(([t, u]) => ext(u, t)).join('')}<span>It’s <span data-clock></span> in Kharagpur.</span><span>Press <kbd>?</kbd> for shortcuts.</span></footer>`);
-$$('.lst').forEach(glide); clock();
-
-// One demo open at a time, unfolding under the paragraph that mentions it.
-let open;
-const toggle = (b) => {
-  if (open && open !== b) { open.setAttribute('aria-expanded', false); if (open.closest('p') !== b.closest('p')) open.closest('p').nextElementSibling.classList.remove('on'); }
-  const u = b.closest('p').nextElementSibling, on = b.getAttribute('aria-expanded') !== 'true';
-  b.setAttribute('aria-expanded', on); open = on ? b : null;
-  if (on) { const f = document.createElement('figure'); u.firstChild.replaceChildren(f); FIG[b.dataset.un](f); }
-  u.classList.toggle('on', on);
-};
-$$('.ph').forEach((b) => { b.onclick = () => toggle(b); b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(b); } }; });
-
-const mark = $('.mk canvas'), dm = () => plot(mark); dm(); onTheme(dm);
-const line = (id) => { const x = item(id); return `<b>${x.name}</b><p class="mid">${x.line}</p>${x.facts.length ? `<p style="margin-top:10px;font-size:22px;font-weight:550;letter-spacing:-.02em;line-height:1.1">${x.facts[0][0]}</p><p class="mid">${x.facts[0][1]}</p>` : `<p class="mid" style="margin-top:8px">${x.stack.slice(0, 4).join(', ')}</p>`}`; };
-peek('.nm,.lst a[data-id]', (a) => line(a.dataset.id));
-}
+const step = ([a, b, e]) => `<li${e ? ' class="e"' : ''}><b>${a}</b><span>${b}</span></li>`;
+$('.w').innerHTML = `${top_}<main><h1>${ME.intro}</h1><p>${ME.now}</p>
+${ME.work.map((x) => `<section class="c-${x.col}"><h2>${title(x)} <span>[${x.kind}]</span></h2><p>${x.para || x.line}</p>${x.para ? `<ol class="pl" style="list-style:none;padding:0">${[['Portal', 'state verified'], ['Assumptions', 'verified'], ['Parser', 'verified, fuzzed'], ['Agent', 'gets clean data', 1]].map(step).join('')}</ol>` : ''}</section>`).join('')}
+<section><h2>Smaller things</h2><ul class="sm">${ME.more.map(([n, d, u]) => `<li><b>${u ? ext(u, n) : n}</b><span class="mid">${d}</span></li>`).join('')}</ul></section></main>`;
 </script></body></html>

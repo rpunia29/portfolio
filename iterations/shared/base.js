@@ -45,15 +45,10 @@ addEventListener('keydown', (e) => {
 });
 addEventListener('message', (e) => { if (e.source === parent && 'setDark' in (e.data || {})) { root.classList.toggle('dark', e.data.setDark); themeListeners.forEach((f) => f()); } });
 
-const clock = () => {
-  const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
-  $$('[data-clock]').forEach((el) => (el.textContent = t));
-};
-addEventListener('DOMContentLoaded', () => { clock(); setInterval(clock, 15000); });
-
 const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
-const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
-const late = (m) => (m > 0 ? `${m} min late` : m < 0 ? `${-m} min early` : 'on time');
+const title = (x) => (x.url ? ext(x.url, x.name) : x.name);
+// The top line every take shares: name, links, theme.
+const top_ = `<nav class="t"><span>Rahul Punia</span>${ME.links.map(([t, u]) => ext(u, t)).join('')}<button data-copy title="Copy">${ME.email}</button><button data-theme-toggle>Theme</button></nav>`;
 
 // Size a canvas to its box and hand back a context in CSS pixels.
 const fit = (c) => {

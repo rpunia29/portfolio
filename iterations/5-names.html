@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rahul Punia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+body{font-family:Inter,system-ui,sans-serif}b{font-weight:600}
+.in{font-size:20px;line-height:28px;margin-bottom:28px}h1{font-size:inherit;line-height:inherit;font-weight:450;display:inline}
+.n>li>*{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;padding:6px 0;text-decoration:none}.n h2{font-size:clamp(38px,6.6vw,80px);line-height:1.12;font-weight:600;letter-spacing:-.055em;transition:color .15s;white-space:nowrap}.n p{color:var(--mid);transition:color .15s}
+.n:hover h2{color:color-mix(in srgb,var(--mid) 45%,var(--bg))}.n li:hover h2{color:var(--c)}.n li:hover p{color:var(--ink)}
+.s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin-top:36px}.s span{display:block}
+@media(max-width:760px){.n>li>*{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0}.s{grid-template-columns:1fr 1fr}}
+@media(hover:none){.n h2{color:var(--ink)!important}}
+</style></head><body>
+<div class="w"></div>
+<script src="shared/content.js"></script><script src="shared/base.js"></script>
+<script>
+$('.w').innerHTML = `${top_}<main><div class="in"><h1>${ME.intro}</h1> <span class="mid">${ME.now}</span></div><ul class="n">${ME.work.map((x) => `<li class="c-${x.col}"><${x.url ? `a href="${x.url}" target="_blank" rel="noopener"` : 'div'}><h2>${x.name}</h2><p>${x.line}</p></${x.url ? 'a' : 'div'}></li>`).join('')}</ul><ul class="s">${ME.more.map(([n, d, u]) => `<li><b>${u ? ext(u, n) : n}</b><span class="mid">${d}</span></li>`).join('')}</ul></main>`;
+</script></body></html>

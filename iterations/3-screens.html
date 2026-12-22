@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rahul Punia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+body{font-family:Inter,system-ui,sans-serif}h1{font-size:32px;line-height:40px;font-weight:600;letter-spacing:-.03em}h2,b{font-weight:600}
+.in{margin-bottom:32px}.g{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:24px 40px}
+.sh{display:block;text-decoration:none;overflow:hidden;border:1px solid var(--rule)}.sh img{display:block;width:100%;height:auto;aspect-ratio:11/7;object-fit:cover;transition:scale .4s cubic-bezier(.22,1,.36,1)}a:hover .sh img{scale:1.03}
+.g>a{text-decoration:none}.g>a h2{margin-top:12px}.g p{color:var(--mid)}.o{display:grid;gap:20px;align-content:space-between}
+.b{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);gap:40px;align-items:center}.b>a{text-decoration:none}.b ul{display:grid;gap:12px}.b li{display:grid;grid-template-columns:136px 1fr;gap:16px}.b li a{text-decoration-color:var(--mid)}
+@media(max-width:800px){.g,.b{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="w"></div>
+<script src="shared/content.js"></script><script src="shared/base.js"></script>
+<script>
+const X = Object.fromEntries(ME.work.map((x) => [x.id, x])), row = (id) => `<div><h2>${title(X[id])}</h2><p>${X[id].line}</p></div>`;
+const shot = (n, l, u, img, alt) => `<a href="${u}" target="_blank" rel="noopener"><span class="sh"><img src="img/${img}.jpg" alt="${alt}" width="1100" height="700"></span><h2>${n}</h2><p class="mid">${l}</p></a>`, [, fl, fu] = ME.more[1];
+$('.w').innerHTML = `${top_}<main><div class="in"><h1>${ME.intro}</h1><p class="mid">${ME.now}</p></div>
+<section class="g">${shot('Rail Disha', X.disha.line, X.disha.url, 'rail-disha', 'Rail Disha home page, with search and a live map of trains')}<div class="o">${['brikby', 'neosophical', 'extractous', 'machamp'].map(row).join('')}</div></section>
+<section class="b">${shot('Form Builder', fl, fu, 'form-builder', 'Form Builder with a form being put together')}<div><h2 style="margin-bottom:12px">Smaller things</h2><ul>${ME.more.map(([n, d, u]) => `<li><b>${u ? ext(u, n) : n}</b><span class="mid">${d}</span></li>`).join('')}</ul></div></section></main>`;
+$$('.b li')[1].remove();
+</script></body></html>

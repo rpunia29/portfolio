@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rahul Punia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+main>p{margin-bottom:24px}h1{font-size:16px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--mid);border-width:1px 0 0 1px}.g>*{border:1px solid var(--mid);border-width:0 1px 1px 0;padding:20px 24px 24px;display:block;text-decoration:none}
+.g svg{width:100%;height:168px;margin-bottom:16px;--p:#fff;--k:#141414}.g .m{transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:center}.g>:hover .m{transform:var(--m)}a.g>:hover h2,.g>a:hover h2{text-decoration:underline;text-underline-offset:4px}.g p{color:var(--mid)}
+.sm li{margin-top:12px}.sm span{display:block}
+@media(max-width:900px){.g{grid-template-columns:1fr 1fr}}@media(max-width:600px){.g{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="w"></div>
+<script src="shared/content.js"></script><script src="shared/base.js"></script>
+<script>
+// One plain drawing per project. Each has a single part that moves when you point at it.
+const svg = (m, s) => `<svg viewBox="0 0 280 168" style="--m:${m}" fill="none" stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${s}</svg>`;
+const ART = {
+  brikby: svg('translate(-6px,-6px) rotate(-8deg)', '<path d="M92 14h96v140H92z" fill="#fff"/><path d="M108 34h64M108 48h64M108 62h40" stroke="#b9b6ab" stroke-width="5"/><path d="M118 116v-24l22-17 22 17v24z" fill="#2f7de1"/><path d="M134 116v-14h12v14" fill="#fff"/><g class="m"><circle cx="188" cy="128" r="25" fill="#e96f36"/><path d="m176 128 9 9 16-18" stroke="#fff" stroke-width="5"/></g>'),
+  disha: svg('translate(0,-10px)', '<path d="M42 134h70c30 0 26-52 58-52h52" stroke="#141414" stroke-width="13"/><path d="M42 134h70c30 0 26-52 58-52h52" stroke="#2f7de1" stroke-width="7"/><circle cx="42" cy="134" r="11" fill="#fff"/><circle cx="138" cy="110" r="8" fill="#fff"/><circle cx="222" cy="82" r="11" fill="#fff"/><path class="m" d="M222 68c-18-20-24-28-24-38a24 24 0 0 1 48 0c0 10-6 18-24 38zM222 22a8 8 0 1 0 .1 0" fill="#e5ac1c" fill-rule="evenodd"/>'),
+  neosophical: svg('translate(8px,0)', '<path d="M26 24h104v72H76l-20 20V96H26z" fill="#8361d6"/><path d="M50 60v0M78 60v0M106 60v0" stroke="#fff" stroke-width="10"/><g class="m"><path d="M154 60h100v92H154z" fill="#fff"/><path d="m170 84 7 7 12-14m-19 41 7 7 12-14" stroke="#2f9e57" stroke-width="5"/><path d="M204 85h34M204 119h26" stroke="#b9b6ab" stroke-width="6"/></g>'),
+  extractous: svg('translate(12px,0)', '<path d="M50 14h62l28 28v112H50z" fill="#24a396"/><path d="M112 14v28h28" fill="#fff"/><path d="M68 66h54M68 84h54" stroke="#fff" stroke-width="5"/><g class="m"><path d="M108 98h54M108 116h112M108 134h84" stroke="#141414" stroke-width="16"/><path d="M108 98h54M108 116h112M108 134h84" stroke="#e5ac1c" stroke-width="10"/></g>'),
+  machamp: svg('translate(14px,0)', '<path d="M18 84h244" stroke-dasharray="1 9" stroke-width="4" stroke="#8a8a86"/><g fill="#2f9e57"><path d="M82 36h30v96H82zM140 36h30v96h-30zM198 36h30v96h-30z"/></g><path d="m90 62 5 5 9-11m44 6 5 5 9-11m44 6 5 5 9-11" stroke="#fff" stroke-width="4"/><path class="m" d="M30 70h28v28H30z" fill="#e96f36"/>'),
+};
+$('.w').innerHTML = `${top_}<main><h1>${ME.intro}</h1><p>${ME.now}</p><section class="g">${ME.work.map((x) => `<${x.url ? `a href="${x.url}" target="_blank" rel="noopener"` : 'div'}>${ART[x.id]}<h2>${x.name}</h2><p>${x.line}</p></${x.url ? 'a' : 'div'}>`).join('')}<div><h2>Smaller things</h2><ul class="sm">${ME.more.map(([n, d, u]) => `<li><b>${u ? ext(u, n) : n}</b><span class="mid">${d}</span></li>`).join('')}</ul></div></section></main>`;
+</script></body></html>

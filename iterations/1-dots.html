@@ -1,108 +1,39 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rahul Punia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rahul Punia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="shared/base.css">
 <style>
-body{background-image:radial-gradient(var(--rule) 1px,transparent 1px);background-size:24px 24px;background-attachment:fixed}
-#f{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;transition:opacity .3s}.off #f{opacity:0}
-.home{max-width:1180px;margin:auto;padding:0 32px}
-.home section{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:72px;min-height:88vh;align-items:center}
-.home section:first-of-type{min-height:100vh}
-.fig{align-self:center;justify-self:end;width:100%;max-width:600px;aspect-ratio:1/1.0815;max-height:80vh;position:relative}
-.fig.w{aspect-ratio:1/.8}
-header:not(.top){position:absolute;inset:24px 32px auto;max-width:1116px;margin:auto;display:flex;justify-content:space-between;z-index:3;font-size:13px}
-header button,.u{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.24em}header button:hover,.u:hover{text-decoration-color:currentColor}
-h1{font-size:40px;font-weight:600;letter-spacing:-.03em;margin-bottom:18px}.t h2{font-size:26px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
-.t{position:relative;z-index:2;background:var(--bg);box-shadow:0 0 24px 24px var(--bg)}.t p+p{margin-top:14px}.t .mid{font-size:13px}
-.t h2+p{margin-bottom:16px}
-.go{display:inline-flex;gap:8px;margin-top:22px;padding:8px 14px;border:1px solid var(--rule);transition:.15s;text-decoration:none}.go i{font-style:normal;transition:translate .2s}.go:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}.go:hover i{translate:4px}
-.lst{margin:18px -12px 0}.lst a{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:9px 12px;text-decoration:none;transition:color .1s}.lst a small{grid-column:1/-1;color:var(--mid);font-size:13px}.lst .lit,.lst .lit small{color:var(--bg)}
-#tip{position:fixed;left:0;top:0;z-index:5;background:var(--ink);color:var(--bg);font-size:12px;padding:4px 8px;opacity:0;transition:opacity .12s;pointer-events:none;white-space:nowrap}
-.case{position:relative;z-index:2;background:var(--bg);box-shadow:0 0 24px 24px var(--bg)}
-@media(max-width:860px){.home{padding:0 20px}.home section{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0;padding:56px 0;align-content:start}.home section:first-of-type{padding-top:84px;min-height:0}header:not(.top){inset-inline:20px}.fig{order:-1;justify-self:center;max-height:none;max-width:440px}.home section:first-of-type .fig{order:1}.t{box-shadow:none;background:none}h1{font-size:34px}}
+.h{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:64px;align-items:center}
+h1{font-size:32px;line-height:40px;letter-spacing:-.03em;margin-bottom:12px}.in{margin-bottom:24px}
+.ix a,.ix div{display:block;padding:8px 0 8px 16px;border-left:3px solid var(--rule);text-decoration:none;transition:border-color .15s}.ix .on{border-color:var(--orange)}.ix p{color:var(--mid)}
+#f{width:100%;aspect-ratio:1}
+.s{margin-top:48px}.s ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:12px}.s span{display:block}
+@media(max-width:900px){.h{grid-template-columns:minmax(0,1fr);gap:16px}#f{order:-1;max-width:260px}.s ul{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.s ul{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style></head><body>
-<canvas id="f" aria-hidden="true"></canvas><output id="tip"></output>
-<div class="home"><header><span class="mid">Kharagpur, <span data-clock></span></span><span style="display:flex;gap:18px"><button data-help>Shortcuts</button><button data-theme-toggle>Theme</button></span></header>
-<main>
-<section><div class="t"><h1>Rahul Punia</h1><p>I build AI agents and the systems behind them. I’m a final-year student at IIT Kharagpur and a backend developer at Brikby.</p><p>The dots are 2,236 trains, where they were across India at 5:53 pm on 22 December. They come from Rail Disha, a tracker I built.</p><a class="go" href="#disha" data-open="disha"><span data-name>Rail Disha</span> <i>→</i></a></div><div class="fig" data-shape="india"></div></section>
-<section><div class="t"><h2>Brikby</h2><p class="mid">Backend Developer, Jun 2026 – now</p><p>An agent that checks property titles for lenders. It reads deeds, searches government land records and writes reports with evidence behind every finding.</p><p>It’s 3x+ more accurate than its first version, with up to 90% fewer tool calls.</p><a class="go" href="#brikby" data-open="brikby">How it works <i>→</i></a></div><div class="fig w" data-shape="plots"></div></section>
-<section><div class="t"><h2>Neosophical Labs</h2><p class="mid">Full-Stack Developer, Apr – Jun 2026</p><p>A self-hosted virtual office with calls, sign-on and tasks in one place, and an agent that turns those calls into tracked work.</p><a class="go" href="#neosophical" data-open="neosophical">Play a call <i>→</i></a></div><div class="fig w" data-shape="wave"></div></section>
-<section><div class="t"><h2>Extractous-Go</h2><p class="mid">Open source, 2025</p><p>Text out of 60+ file formats, in Go. A Rust core does the heavy lifting, with OCR for scans and streaming for large files.</p><a class="go" href="#extractous" data-open="extractous">Try it <i>→</i></a></div><div class="fig w" data-shape="page"></div></section>
-<section><div class="t"><h2>Also made</h2><ul class="lst" id="l"></ul></div><div class="fig w" data-shape="tree"></div></section>
-<section><div class="t"><h2>Say hi</h2><p>Email is best.</p><a class="go" href="mailto:rpunia229@gmail.com">rpunia229@gmail.com</a> <button class="go" data-copy>Copy</button><p class="mid" id="k" style="margin-top:22px"></p></div><div class="fig w" data-shape="hi"></div></section>
-</main></div><main class="case" hidden></main>
-<script src="shared/content.js"></script><script src="shared/trains.js"></script><script src="shared/base.js"></script><script src="shared/figs.js"></script>
+<div class="w"></div>
+<script src="shared/content.js"></script><script src="shared/base.js"></script>
 <script>
-{
-$('#k').innerHTML = ME.links.map(([t, u]) => ext(u, t)).join(', ');
-$('#l').innerHTML = ME.projects.slice(2).map((p) => `<li><a data-row ${CASES[p.id] ? `href="#${p.id}" data-open="${p.id}"` : `href="${p.url}" target="_blank" rel="noopener"`}><span data-name>${p.name}</span><span>${CASES[p.id] ? '→' : '↗'}</span><small>${p.line}</small></a></li>`).join('');
-glide($('#l'));
+$('.w').innerHTML = `${top_}<main><section class="h"><div><div class="in"><h1>${ME.intro}</h1><p>${ME.now}</p></div><ul class="ix">${ME.work.map((x) => `<li><${x.url ? `a href="${x.url}" target="_blank" rel="noopener"` : 'div tabindex="0"'} data-id="${x.id}"><h2>${x.name}</h2><p>${x.line}</p></${x.url ? 'a' : 'div'}></li>`).join('')}</ul></div><canvas id="f" aria-hidden="true"></canvas></section>
+<section class="s"><h2>Smaller things</h2><ul>${ME.more.map(([n, d, u]) => `<li><b>${u ? ext(u, n) : n}</b><span class="mid">${d}</span></li>`).join('')}</ul></section></main>`;
 
-// Shapes: N points in a unit box, each [x, y, highlighted].
-const N = TRAINS.length;
-const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
-const trace = (paths) => { // spread N points evenly along polylines [[points], highlighted]
-  const seg = [];
-  for (const [p, c] of paths) for (let i = 1; i < p.length; i++) seg.push([p[i - 1], p[i], c, Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])]);
-  const total = seg.reduce((a, s) => a + s[3], 0), out = []; let k = 0, run = 0;
-  for (let i = 0; i < N; i++) { const d = i / N * total; while (k < seg.length - 1 && run + seg[k][3] < d) run += seg[k++][3]; const [a, b, c, l] = seg[k], u = (d - run) / l; out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, c]); }
-  return out.sort(() => rnd() - .5);
-};
-const box = (x, y, w, h, c) => [[[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], c];
-const fill = (poly, c, step) => { // hatch a polygon
-  const L = [], ys = poly.map((p) => p[1]);
-  for (let y = Math.min(...ys) + step; y < Math.max(...ys); y += step) { const xs = []; poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length]; if ((a[1] > y) !== (b[1] > y)) xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); }); xs.sort((a, b) => a - b); if (xs.length > 1) L.push([[[xs[0], y], [xs[1], y]], c]); }
-  return L;
-};
-const V = { a: [.04, .1], b: [.36, .03], c: [.7, .07], d: [.97, .02], e: [.02, .36], f: [.33, .33], g: [.66, .38], h: [.98, .3], i: [.07, .62], j: [.38, .6], k: [.63, .65], l: [.96, .58], m: [.03, .79], n: [.4, .77], o: [.7, .79], p: [.99, .76] };
-const pts = (s) => [...s].map((c) => V[c]), hot = pts('fgkj');
+// One picture made of dots. It says hi, and turns into whichever project you point at.
+const Y = '#ff0000', N = 1500, stroke = (g, w, col, ...p) => { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); p.forEach((q) => g.lineTo(...q)); g.stroke(); };
+const sample = (paint) => { const c = document.createElement('canvas'); c.width = c.height = 200; const g = c.getContext('2d', { willReadFrequently: true }); g.lineCap = g.lineJoin = 'round'; paint(g); const d = g.getImageData(0, 0, 200, 200).data, P = []; for (let y = 2; y < 200; y += 4) for (let x = 2; x < 200; x += 4) { const i = (y * 200 + x) * 4; if (d[i + 3] > 128) P.push([x / 200, y / 200, d[i] > 100]); } return Array.from({ length: N }, (_, i) => P[(i * 7919) % P.length]); };
 const SH = {
-  india: TRAINS.map((t) => [t[2] / 1000, t[3] / 1000, t[4] >= 60]),
-  plots: trace(['abcd', 'efgh', 'ijkl', 'mnop', 'aeim', 'bfjn', 'cgko', 'dhlp'].map((s) => [pts(s), 0]).concat([[pts('fgkjf'), 1]], [[pts('fgkjf'), 1]], fill(hot, 1, .022))),
-  wave: trace(Array.from({ length: 44 }, (_, i) => { const x = .02 + i * .0223, s = (i % 15) / 15, h = s > .84 ? .012 : .04 + .3 * Math.abs(Math.sin(i * 1.9)) * Math.sin(s / .84 * Math.PI); return [[[x, .4 - h], [x, .4 + h]], i >= 15 && i < 30]; })),
-  page: trace([[[[.04, .06], [.3, .06], [.4, .16], [.4, .74], [.04, .74], [.04, .06]], 0], [[[.3, .06], [.3, .16], [.4, .16]], 0], ...Array.from({ length: 9 }, (_, i) => [[[.09, .24 + i * .05], [i % 4 === 3 ? .22 : .35, .24 + i * .05]], 0]), ...[.38, .4, .42].map((y) => [[[.45, y], [.56, y]], 1]), ...Array.from({ length: 11 }, (_, i) => { const y = .12 + i * .056, w = [.36, .3, .38, .2, 0, .34, .37, .28, .36, .33, .16][i]; return [[[.61, y], [.61 + w, y]], 0]; }).filter(([p]) => p[1][0] > p[0][0]).flatMap((l) => [l, [l[0].map(([x, y]) => [x, y + .008]), 0]])]),
-  tree: trace([box(.02, .35, .14, .1, 0), ...[.08, .35, .62].flatMap((y, i) => [[Array.from({ length: 24 }, (_, k) => { const u = k / 23, e = u * u * (3 - 2 * u); return [.16 + .44 * u, .4 + (y + .05 - .4) * e]; }), i === 1], box(.6, y, .14, .1, i === 1), ...Array.from({ length: 4 }, (_, q) => [[[.8 + q * .035, y + .02], [.8 + q * .035, y + .08]], i === 1])])]),
-  hi: (() => { const c = document.createElement('canvas'); c.width = 300; c.height = 240; const g = c.getContext('2d'); g.font = '700 230px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('hi', 150, 128); const d = g.getImageData(0, 0, 300, 240).data, P = []; for (let y = 0; y < 240; y += 3) for (let x = 0; x < 300; x += 3) if (d[(y * 300 + x) * 4 + 3] > 128) P.push([x / 300, y / 300, y < 66 && x > 200]); return Array.from({ length: N }, (_, i) => { const p = P[Math.floor(i / N * P.length)]; return [p[0], p[1], p[2]]; }).sort(() => rnd() - .5); })(),
+  hi: sample((g) => { stroke(g, 24, '#000', [36, 36], [36, 164]); g.beginPath(); g.moveTo(36, 118); g.quadraticCurveTo(40, 88, 72, 88); g.quadraticCurveTo(104, 88, 104, 120); g.lineTo(104, 164); g.stroke(); stroke(g, 24, '#000', [158, 92], [158, 164]); g.fillStyle = Y; g.beginPath(); g.arc(158, 42, 17, 0, 7); g.fill(); }),
+  brikby: sample((g) => { stroke(g, 13, '#000', [16, 96], [100, 22], [184, 96]); stroke(g, 13, '#000', [38, 92], [38, 178], [162, 178], [162, 92]); stroke(g, 18, Y, [68, 124], [92, 148], [136, 98]); }),
+  disha: sample((g) => { g.lineWidth = 13; g.beginPath(); g.moveTo(100, 184); g.bezierCurveTo(76, 146, 42, 114, 42, 72); g.arc(100, 72, 58, Math.PI, 0); g.bezierCurveTo(158, 114, 124, 146, 100, 184); g.closePath(); g.stroke(); g.fillStyle = Y; g.beginPath(); g.arc(100, 72, 25, 0, 7); g.fill(); }),
+  neosophical: sample((g) => { g.lineWidth = 13; g.beginPath(); g.roundRect(16, 26, 168, 116, 18); g.stroke(); stroke(g, 13, '#000', [54, 142], [46, 180], [92, 142]); [66, 104].forEach((y) => { stroke(g, 12, '#000', [100, y], [152, y]); stroke(g, 12, Y, [42, y], [53, y + 9], [72, y - 11]); }); }),
+  extractous: sample((g) => { stroke(g, 13, '#000', [122, 16], [40, 16], [40, 184], [162, 184], [162, 56], [122, 16], [122, 56], [162, 56]); [92, 120, 148].forEach((y, i) => stroke(g, 12, i === 1 ? Y : '#000', [68, y], [i === 2 ? 104 : 134, y])); }),
+  machamp: sample((g) => { g.lineWidth = 13; g.beginPath(); g.moveTo(100, 14); g.quadraticCurveTo(134, 38, 172, 38); g.quadraticCurveTo(176, 142, 100, 186); g.quadraticCurveTo(24, 142, 28, 38); g.quadraticCurveTo(66, 38, 100, 14); g.closePath(); g.stroke(); stroke(g, 18, Y, [66, 98], [92, 124], [138, 72]); }),
 };
-const c = $('#f'), figs = $$('.fig'), tip = $('#tip');
-let g, W, H, act = figs[0], old, mx = -999, my = -999, col, idle = 0;
-const D = TRAINS.map((t, i) => ({ x: 0, y: 0, k: .045 + (i * 37 % 100) / 100 * .06, ox: 0, oy: 0 }));
-const size = () => { [g, W, H] = fit(c); };
-const cols = () => { col = [css('--ink'), css('--dot')]; }; cols(); onTheme(cols); size(); addEventListener('resize', size);
-old = act.getBoundingClientRect();
-// The dots start on the page's own grid, then leave for the first shape.
-D.forEach((p, i) => { const n = Math.ceil(innerWidth / 24); p.x = (i % n) * 24 + 12 - old.left; p.y = (Math.floor(i / n) * 24 + 12) % innerHeight - old.top; });
-const frame = (t) => {
-  requestAnimationFrame(frame);
-  if (document.body.classList.contains('off')) return;
-  const R = figs.map((f) => f.getBoundingClientRect());
-  let bi = 0, bd = 1e9; R.forEach((r, i) => { const d = Math.abs(r.top + r.height / 2 - H / 2); if (d < bd) { bd = d; bi = i; } });
-  const r = R[bi];
-  if (figs[bi] !== act) { const o = act.getBoundingClientRect(); D.forEach((p) => { p.x += o.left - r.left; p.y += o.top - r.top; }); act = figs[bi]; }
-  const name = act.dataset.shape, S = SH[name], w = name === 'india' ? Math.min(r.width, r.height / 1.0815) : r.width, x0 = r.left + (r.width - w) / 2, y0 = r.top, z = name === 'india' ? 2.2 : 2;
-  g.clearRect(0, 0, W, H);
-  for (const h of [0, 1]) {
-    g.fillStyle = col[h];
-    for (let i = 0; i < N; i++) {
-      const s = S[i]; if (!!s[2] !== !!h) continue;
-      let tx = s[0] * w + (r.width - w) / 2, ty = s[1] * w; const p = D[i];
-      if (!calm) { if (name === 'wave') ty = .4 * w + (ty - .4 * w) * (.62 + .38 * Math.sin(t / 420 + s[0] * 19)); else if (name === 'page' && h) tx += ((t / 26 + i * 7) % (w * .05)); else if (name === 'india') { tx += Math.sin(t / 1900 + i) * .8; ty += Math.cos(t / 2300 + i * 2) * .8; } }
-      const k = calm ? 1 : p.k; p.x += (tx - p.x) * k; p.y += (ty - p.y) * k;
-      let X = r.left + p.x, Y = r.top + p.y; const dx = X - mx, dy = Y - my, q = dx * dx + dy * dy, m = name === 'india' ? 26 : 70;
-      let ex = 0, ey = 0; if (q < m * m && q > .01) { const l = Math.sqrt(q), f = (m - l) / l * .55; ex = dx * f; ey = dy * f; }
-      p.ox += (ex - p.ox) * .18; p.oy += (ey - p.oy) * .18;
-      g.fillRect(X + p.ox - z / 2, Y + p.oy - z / 2, z, z);
-    }
-  }
-  const n = name === 'india' && mx > 0 && nearest(mx - x0, my - y0, w);
-  tip.style.opacity = n ? 1 : 0;
-  if (n) { tip.textContent = `${n[0]} ${n[1]}, ${late(n[4])}`; tip.style.transform = `translate(${Math.min(W - tip.offsetWidth - 8, mx + 14)}px,${my - 34}px)`; }
-};
-requestAnimationFrame(frame);
-addEventListener('pointermove', (e) => { const a = e.target.closest?.('.fig') || !e.target.closest?.('.t'); mx = a ? e.clientX : -999; my = a ? e.clientY : -999; });
-document.addEventListener('pointerleave', () => (mx = my = -999));
-window.onCase = (id) => { document.body.classList.toggle('off', !!id); tip.style.opacity = 0; };
-}
+const c = $('#f'); let g, W, S = SH.hi, ink, hot, raf = 0;
+const D = SH.hi.map((s, i) => ({ x: calm ? s[0] : ((i * 37) % 100) / 100, y: calm ? s[1] : ((i * 61) % 100) / 100, k: .07 + (i * 37 % 100) / 1100 }));
+const frame = () => { raf = 0; g.clearRect(0, 0, W, W); let far = 0; const r = W / 125; for (const y of [false, true]) { g.fillStyle = y ? hot : ink; g.beginPath(); D.forEach((p, i) => { const s = S[i]; if (s[2] !== y) return; const k = calm ? 1 : p.k; p.x += (s[0] - p.x) * k; p.y += (s[1] - p.y) * k; far = Math.max(far, Math.abs(s[0] - p.x), Math.abs(s[1] - p.y)); g.moveTo(p.x * W + r, p.y * W); g.arc(p.x * W, p.y * W, r, 0, 7); }); g.fill(); } if (far > .0008) go(); };
+const go = () => { raf ||= requestAnimationFrame(frame); };
+const paint = () => { ink = css('--ink'); hot = css('--orange'); go(); }; onTheme(paint);
+new ResizeObserver(() => { [g, W] = fit(c); paint(); }).observe(c);
+$$('[data-id]').forEach((e) => { e.onpointerenter = e.onfocus = () => { $$('.on').forEach((q) => q.classList.remove('on')); e.classList.add('on'); S = SH[e.dataset.id]; go(); }; });
+$('.ix').onpointerleave = () => { $$('.on').forEach((q) => q.classList.remove('on')); S = SH.hi; go(); };
 </script></body></html>
