@@ -1,25 +1,34 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rahul Punia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="shared/base.css">
 <style>
-main>p{margin-bottom:24px}h1{font-size:16px}
-.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--mid);border-width:1px 0 0 1px}.g>*{border:1px solid var(--mid);border-width:0 1px 1px 0;padding:20px 24px 24px;display:block;text-decoration:none}
-.g svg{width:100%;height:168px;margin-bottom:16px;--p:#fff;--k:#141414}.g .m{transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:center}.g>:hover .m{transform:var(--m)}a.g>:hover h2,.g>a:hover h2{text-decoration:underline;text-underline-offset:4px}.g p{color:var(--mid)}
-.sm li{margin-top:12px}.sm span{display:block}
-@media(max-width:900px){.g{grid-template-columns:1fr 1fr}}@media(max-width:600px){.g{grid-template-columns:minmax(0,1fr)}}
+.in{margin-bottom:24px}h1{font-size:28px;line-height:36px;letter-spacing:-.03em;margin-bottom:8px}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--mid);border-width:1px 0 0 1px}.c{grid-column:span 2;border:1px solid var(--mid);border-width:0 1px 1px 0;padding:16px 24px 24px;position:relative;cursor:pointer;background:var(--bg);transition:background .25s}.c:nth-child(-n+2){grid-column:span 3}.c:hover{background:color-mix(in srgb,var(--c) 8%,var(--bg))}
+.c svg{width:100%;height:180px;overflow:visible}.c:nth-child(-n+2) svg{height:230px}.c h2{display:flex;justify-content:space-between}.c h2 i{font-style:normal;color:var(--c);transition:rotate .25s}.c .ln_{color:var(--mid)}.c .tx{display:none}
+.g:has(.op) .c:not(.op){grid-column:span 3}.c.op.op{order:-1;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 40px;align-items:center;background:color-mix(in srgb,var(--c) 8%,var(--bg))}.c.op svg{height:300px}.c.op .tx{display:block;margin-top:12px}.c.op .ln_{color:var(--ink)}.c.op h2 i{rotate:45deg}.c h2 button{font-weight:700}.c .go{display:inline-block;margin-top:12px;color:var(--c)}
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.22,1,.36,1)}::view-transition-group(root){animation:none}
+/* What each one acts out */
+.c svg *{transform-box:fill-box;transform-origin:center}
+.go_ .rd{stroke-dasharray:64;animation:rd .7s}@keyframes rd{from{stroke-dashoffset:64;stroke:#e96f36}}
+.go_ .stamp{animation:st .45s .7s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes st{from{transform:translate(30px,-46px) scale(2);opacity:0}}
+.go_ .pin{animation:pi 1.5s cubic-bezier(.5,0,.4,1)}@keyframes pi{0%{transform:translate(-180px,52px)}18%{transform:translate(-132px,20px)}36%{transform:translate(-84px,28px)}58%{transform:translate(-42px,-22px)}78%{transform:none}89%{transform:translateY(-12px)}}
+.go_ .talk path{animation:ta .5s 2 ease-in-out}.go_ .talk path:nth-child(2){animation-delay:.12s}.go_ .talk path:nth-child(3){animation-delay:.24s}@keyframes ta{50%{transform:translateY(-10px)}}
+.go_ .tk path{stroke-dasharray:1;animation:tk .3s 1s backwards}.go_ .tk path:nth-child(2){animation-delay:1.3s}@keyframes tk{from{stroke-dashoffset:1;opacity:0}}
+.go_ .ln g{animation:ln .5s cubic-bezier(.22,1,.36,1) backwards}.go_ .ln g:nth-child(2){animation-delay:.18s}.go_ .ln g:nth-child(3){animation-delay:.36s}@keyframes ln{from{transform:translateX(-60px) scaleX(.1);opacity:0}}
+.go_ .box{animation:bo 2s linear}@keyframes bo{0%{transform:none}85%{transform:translateX(202px);opacity:1}92%{transform:translateX(212px);opacity:0}93%{transform:none;opacity:0}}
+#machamp .go_ .tk path,#machamp.go_ .tk path{animation-delay:.42s}#machamp.go_ .tk path:nth-child(2){animation-delay:.9s}#machamp.go_ .tk path:nth-child(3){animation-delay:1.4s}
+@media(max-width:860px){.c,.c:nth-child(-n+2){grid-column:span 3}.c:nth-child(5){grid-column:1/-1}}@media(max-width:600px){.c.c.c,.g:has(.op) .c.c{grid-column:1/-1;display:block}.c.op svg{height:180px}}
 </style></head><body>
 <div class="w"></div>
-<script src="shared/content.js"></script><script src="shared/base.js"></script>
+<script src="shared/content.js"></script><script src="shared/art.js"></script><script src="shared/base.js"></script>
 <script>
-// One plain drawing per project. Each has a single part that moves when you point at it.
-const svg = (m, s) => `<svg viewBox="0 0 280 168" style="--m:${m}" fill="none" stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${s}</svg>`;
-const ART = {
-  brikby: svg('translate(-6px,-6px) rotate(-8deg)', '<path d="M92 14h96v140H92z" fill="#fff"/><path d="M108 34h64M108 48h64M108 62h40" stroke="#b9b6ab" stroke-width="5"/><path d="M118 116v-24l22-17 22 17v24z" fill="#2f7de1"/><path d="M134 116v-14h12v14" fill="#fff"/><g class="m"><circle cx="188" cy="128" r="25" fill="#e96f36"/><path d="m176 128 9 9 16-18" stroke="#fff" stroke-width="5"/></g>'),
-  disha: svg('translate(0,-10px)', '<path d="M42 134h70c30 0 26-52 58-52h52" stroke="#141414" stroke-width="13"/><path d="M42 134h70c30 0 26-52 58-52h52" stroke="#2f7de1" stroke-width="7"/><circle cx="42" cy="134" r="11" fill="#fff"/><circle cx="138" cy="110" r="8" fill="#fff"/><circle cx="222" cy="82" r="11" fill="#fff"/><path class="m" d="M222 68c-18-20-24-28-24-38a24 24 0 0 1 48 0c0 10-6 18-24 38zM222 22a8 8 0 1 0 .1 0" fill="#e5ac1c" fill-rule="evenodd"/>'),
-  neosophical: svg('translate(8px,0)', '<path d="M26 24h104v72H76l-20 20V96H26z" fill="#8361d6"/><path d="M50 60v0M78 60v0M106 60v0" stroke="#fff" stroke-width="10"/><g class="m"><path d="M154 60h100v92H154z" fill="#fff"/><path d="m170 84 7 7 12-14m-19 41 7 7 12-14" stroke="#2f9e57" stroke-width="5"/><path d="M204 85h34M204 119h26" stroke="#b9b6ab" stroke-width="6"/></g>'),
-  extractous: svg('translate(12px,0)', '<path d="M50 14h62l28 28v112H50z" fill="#24a396"/><path d="M112 14v28h28" fill="#fff"/><path d="M68 66h54M68 84h54" stroke="#fff" stroke-width="5"/><g class="m"><path d="M108 98h54M108 116h112M108 134h84" stroke="#141414" stroke-width="16"/><path d="M108 98h54M108 116h112M108 134h84" stroke="#e5ac1c" stroke-width="10"/></g>'),
-  machamp: svg('translate(14px,0)', '<path d="M18 84h244" stroke-dasharray="1 9" stroke-width="4" stroke="#8a8a86"/><g fill="#2f9e57"><path d="M82 36h30v96H82zM140 36h30v96h-30zM198 36h30v96h-30z"/></g><path d="m90 62 5 5 9-11m44 6 5 5 9-11m44 6 5 5 9-11" stroke="#fff" stroke-width="4"/><path class="m" d="M30 70h28v28H30z" fill="#e96f36"/>'),
-};
-$('.w').innerHTML = `${top_}<main><h1>${ME.intro}</h1><p>${ME.now}</p><section class="g">${ME.work.map((x) => `<${x.url ? `a href="${x.url}" target="_blank" rel="noopener"` : 'div'}>${ART[x.id]}<h2>${x.name}</h2><p>${x.line}</p></${x.url ? 'a' : 'div'}>`).join('')}<div><h2>Smaller things</h2><ul class="sm">${ME.more.map(([n, d, u]) => `<li><b>${u ? ext(u, n) : n}</b><span class="mid">${d}</span></li>`).join('')}</ul></div></section></main>`;
+$('.w').innerHTML = `${top_}<main><div class="in"><h1>${ME.intro}</h1><p>${ME.now}</p></div><section class="g">${ME.work.map((x) => `<article class="c c-${x.col}" id="${x.id}" style="view-transition-name:${x.id}">${ART[x.id]}<div><h2><button aria-expanded="false">${x.name}</button><i aria-hidden="true">+</i></h2><p class="ln_">${x.line}</p><div class="tx"><p>${x.text}</p>${x.url ? ext(x.url, 'Take a look ↗').replace('<a', '<a class="go"') : ''}</div></div></article>`).join('')}</section>${tail()}</main>`;
+const C = $$('.c'), play = (c) => { if (c.classList.contains('go_')) return; c.classList.add('go_'); clearTimeout(c.tm); c.tm = setTimeout(() => c.classList.remove('go_'), 2100); };
+C.forEach((c) => {
+  c.onpointerenter = (e) => e.pointerType === 'mouse' && play(c); $('button', c).onfocus = () => play(c);
+  c.onclick = (e) => { if (e.target.closest('a')) return; const on = !c.classList.contains('op'), f = () => C.forEach((q) => { const o = q === c && on; q.classList.toggle('op', o); $('button', q).setAttribute('aria-expanded', o); }); const done = () => { play(c); if (on && (c.getBoundingClientRect().top < 0 || c.getBoundingClientRect().bottom > innerHeight)) c.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); }; if (calm || !document.startViewTransition) { f(); done(); } else document.startViewTransition(f).finished.then(done); };
+});
+// Each plays once when it first scrolls into view, one after another.
+const io = new IntersectionObserver((E) => E.filter((e) => e.isIntersecting).forEach((e, i) => { io.unobserve(e.target); setTimeout(() => play(e.target), 250 + i * 350); }), { threshold: .5 }); C.forEach((c) => io.observe(c));
 </script></body></html>

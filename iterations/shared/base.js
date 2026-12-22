@@ -49,6 +49,13 @@ const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${
 const title = (x) => (x.url ? ext(x.url, x.name) : x.name);
 // The top line every take shares: name, links, theme.
 const top_ = `<nav class="t"><span>Rahul Punia</span>${ME.links.map(([t, u]) => ext(u, t)).join('')}<button data-copy title="Copy">${ME.email}</button><button data-theme-toggle>Theme</button></nav>`;
+const more = () => ME.more.map(([n, d, u]) => `<li><b>${u ? ext(u, n) : n}</b><span class="mid">${d}</span></li>`).join('');
+const before = () => ME.before.map(([n, d]) => `<li><b>${n}</b><span class="mid">${d}</span></li>`).join('');
+// How every take ends.
+const tail = (about = true) => `<div class="tail"${about ? '' : ' style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"'}><section><h2>Smaller things</h2><ul>${more()}</ul></section><section><h2>Before that</h2><ul>${before()}</ul></section>${about ? `<section id="about"><h2>About me</h2><p>${ME.about}</p></section>` : ''}</div>
+<footer class="end"><p>It’s <span data-clock></span> in Kharagpur. Say hi:</p><button class="mail" data-copy title="Copy">${ME.email}</button></footer>`;
+const tick = () => $$('[data-clock]').forEach((e) => (e.textContent = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' })));
+addEventListener('DOMContentLoaded', () => { tick(); setInterval(tick, 15000); });
 
 // Size a canvas to its box and hand back a context in CSS pixels.
 const fit = (c) => {

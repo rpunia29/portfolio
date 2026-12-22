@@ -1,21 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rahul Punia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="shared/base.css">
 <style>
-.h{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:64px;align-items:center}
-h1{font-size:32px;line-height:40px;letter-spacing:-.03em;margin-bottom:12px}.in{margin-bottom:24px}
-.ix a,.ix div{display:block;padding:8px 0 8px 16px;border-left:3px solid var(--rule);text-decoration:none;transition:border-color .15s}.ix .on{border-color:var(--orange)}.ix p{color:var(--mid)}
-#f{width:100%;aspect-ratio:1}
-.s{margin-top:48px}.s ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:12px}.s span{display:block}
-@media(max-width:900px){.h{grid-template-columns:minmax(0,1fr);gap:16px}#f{order:-1;max-width:260px}.s ul{grid-template-columns:1fr 1fr}}
-@media(max-width:500px){.s ul{grid-template-columns:minmax(0,1fr);gap:12px}}
+.h{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:64px}.pic{position:sticky;top:40px;align-self:start;touch-action:pan-y}#f{width:100%;aspect-ratio:1;cursor:pointer}.pic p{color:var(--mid);font-size:14px;text-align:center}
+.in{min-height:min(560px,calc(100vh - 200px));display:flex;flex-direction:column;justify-content:center}h1{font-size:40px;line-height:48px;letter-spacing:-.035em;margin-bottom:16px}.in ul{margin-top:28px}.in li a{display:inline-block;text-decoration:none;padding:3px 0}.in li a b{border-bottom:1px solid var(--mid)}.in li a:hover b{color:var(--orange);border-color:currentColor}
+.it{padding:36px 0 36px 24px;border-left:3px solid var(--rule);transition:border-color .2s;scroll-margin-top:25vh}.it.on{border-color:var(--orange)}.it h2{font-size:24px;line-height:32px;letter-spacing:-.02em}.it p{margin-top:8px}.it .go{display:inline-block;margin-top:12px}
+@media(max-width:900px){.h{grid-template-columns:minmax(0,1fr);gap:0}.pic{order:-1;top:0;z-index:2;background:var(--bg);margin:0 -20px;padding:8px 20px;border-bottom:1px solid var(--rule)}#f{width:150px;margin:auto}.pic p{display:none}.in{min-height:0;padding:28px 0}h1{font-size:30px;line-height:38px}.it{scroll-margin-top:190px;padding-block:24px}}
 </style></head><body>
 <div class="w"></div>
 <script src="shared/content.js"></script><script src="shared/base.js"></script>
 <script>
-$('.w').innerHTML = `${top_}<main><section class="h"><div><div class="in"><h1>${ME.intro}</h1><p>${ME.now}</p></div><ul class="ix">${ME.work.map((x) => `<li><${x.url ? `a href="${x.url}" target="_blank" rel="noopener"` : 'div tabindex="0"'} data-id="${x.id}"><h2>${x.name}</h2><p>${x.line}</p></${x.url ? 'a' : 'div'}></li>`).join('')}</ul></div><canvas id="f" aria-hidden="true"></canvas></section>
-<section class="s"><h2>Smaller things</h2><ul>${ME.more.map(([n, d, u]) => `<li><b>${u ? ext(u, n) : n}</b><span class="mid">${d}</span></li>`).join('')}</ul></section></main>`;
+$('.w').innerHTML = `${top_}<main><div class="h"><div><section class="in"><h1>${ME.intro}</h1><p>${ME.now}</p><ul>${ME.work.map((x) => `<li><a href="#${x.id}" data-id="${x.id}"><b>${x.name}</b> <span class="mid">${x.short.toLowerCase().replace(/^ai/, 'AI').replace('mcp', 'MCP')}</span></a></li>`).join('')}</ul></section>
+${ME.work.map((x) => `<section class="it" id="${x.id}"><h2>${x.name}</h2><p>${x.line}</p><p class="mid">${x.text}</p>${x.url ? ext(x.url, 'Take a look').replace('<a', '<a class="go"') : ''}</section>`).join('')}</div><div class="pic"><canvas id="f" role="img" aria-label="A picture made of dots that changes with each project"></canvas><p>Click the dots</p></div></div>${tail()}</main>`;
 
 // One picture made of dots. It says hi, and turns into whichever project you point at.
 const Y = '#ff0000', N = 1500, stroke = (g, w, col, ...p) => { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); p.forEach((q) => g.lineTo(...q)); g.stroke(); };
@@ -28,12 +25,21 @@ const SH = {
   extractous: sample((g) => { stroke(g, 13, '#000', [122, 16], [40, 16], [40, 184], [162, 184], [162, 56], [122, 16], [122, 56], [162, 56]); [92, 120, 148].forEach((y, i) => stroke(g, 12, i === 1 ? Y : '#000', [68, y], [i === 2 ? 104 : 134, y])); }),
   machamp: sample((g) => { g.lineWidth = 13; g.beginPath(); g.moveTo(100, 14); g.quadraticCurveTo(134, 38, 172, 38); g.quadraticCurveTo(176, 142, 100, 186); g.quadraticCurveTo(24, 142, 28, 38); g.quadraticCurveTo(66, 38, 100, 14); g.closePath(); g.stroke(); stroke(g, 18, Y, [66, 98], [92, 124], [138, 72]); }),
 };
-const c = $('#f'); let g, W, S = SH.hi, ink, hot, raf = 0;
-const D = SH.hi.map((s, i) => ({ x: calm ? s[0] : ((i * 37) % 100) / 100, y: calm ? s[1] : ((i * 61) % 100) / 100, k: .07 + (i * 37 % 100) / 1100 }));
-const frame = () => { raf = 0; g.clearRect(0, 0, W, W); let far = 0; const r = W / 125; for (const y of [false, true]) { g.fillStyle = y ? hot : ink; g.beginPath(); D.forEach((p, i) => { const s = S[i]; if (s[2] !== y) return; const k = calm ? 1 : p.k; p.x += (s[0] - p.x) * k; p.y += (s[1] - p.y) * k; far = Math.max(far, Math.abs(s[0] - p.x), Math.abs(s[1] - p.y)); g.moveTo(p.x * W + r, p.y * W); g.arc(p.x * W, p.y * W, r, 0, 7); }); g.fill(); } if (far > .0008) go(); };
+const c = $('#f'), pic = $('.pic'); let g, W, id = 'hi', hover = null, ink, hot, raf = 0, mx = -9, my = -9;
+const D = SH.hi.map((s, i) => ({ x: calm ? s[0] : ((i * 37) % 100) / 100, y: calm ? s[1] : ((i * 61) % 100) / 100, vx: 0, vy: 0, k: .02 + (i * 37 % 100) / 5000 }));
+// Every dot is on a spring: it heads for its place in the picture and gets shoved by the cursor.
+const frame = () => {
+  raf = 0; g.clearRect(0, 0, W, W); let busy = false; const r = W / 125, S = SH[hover || id];
+  D.forEach((p, i) => { const s = S[i]; if (calm) { p.x = s[0]; p.y = s[1]; return; } const dx = p.x - mx, dy = p.y - my, q = dx * dx + dy * dy; p.vx += (s[0] - p.x) * p.k; p.vy += (s[1] - p.y) * p.k; if (q < .0121 && q > 0) { const l = Math.sqrt(q), f = (.11 - l) * .09 / l; p.vx += dx * f; p.vy += dy * f; } p.vx *= .8; p.vy *= .8; p.x += p.vx; p.y += p.vy; if (Math.abs(p.vx) + Math.abs(p.vy) > .0002) busy = true; });
+  for (const y of [false, true]) { g.fillStyle = y ? hot : ink; g.beginPath(); D.forEach((p, i) => { if (S[i][2] !== y) return; g.moveTo(p.x * W + r, p.y * W); g.arc(p.x * W, p.y * W, r, 0, 7); }); g.fill(); }
+  if (busy) go();
+};
 const go = () => { raf ||= requestAnimationFrame(frame); };
-const paint = () => { ink = css('--ink'); hot = css('--orange'); go(); }; onTheme(paint);
+const paint = () => { ink = css('--ink'); hot = css('--orange'); if (g) go(); }; onTheme(paint);
 new ResizeObserver(() => { [g, W] = fit(c); paint(); }).observe(c);
-$$('[data-id]').forEach((e) => { e.onpointerenter = e.onfocus = () => { $$('.on').forEach((q) => q.classList.remove('on')); e.classList.add('on'); S = SH[e.dataset.id]; go(); }; });
-$('.ix').onpointerleave = () => { $$('.on').forEach((q) => q.classList.remove('on')); S = SH.hi; go(); };
+c.onpointermove = (e) => { const r = c.getBoundingClientRect(); mx = (e.clientX - r.left) / W; my = (e.clientY - r.top) / W; go(); }; c.onpointerleave = () => { mx = my = -9; go(); };
+c.onclick = (e) => { const r = c.getBoundingClientRect(), a = (e.clientX - r.left) / W, b = (e.clientY - r.top) / W; if (!calm) D.forEach((p, i) => { const dx = p.x - a, dy = p.y - b, l = Math.hypot(dx, dy) + .05, f = .022 / l * (.6 + (i * 13 % 10) / 12); p.vx += dx / l * f; p.vy += dy / l * f; }); mx = my = -9; go(); };
+const its = $$('.it'), look = () => { const y = pic.offsetHeight < 260 ? pic.offsetHeight + 90 : innerHeight * .45; let n = 'hi'; its.forEach((s) => { if (s.getBoundingClientRect().top < y) n = s.id; }); if (n !== id) { id = n; its.forEach((s) => s.classList.toggle('on', s.id === n)); go(); } };
+addEventListener('scroll', look, { passive: true }); look();
+$$('.in a').forEach((a) => { a.onpointerenter = a.onfocus = () => { hover = a.dataset.id; go(); }; a.onpointerleave = a.onblur = () => { hover = null; go(); }; a.onclick = (e) => { e.preventDefault(); $(a.hash).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }; });
 </script></body></html>
