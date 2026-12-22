@@ -1,212 +1,201 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #faf9f6;
-  --foreground: oklch(0.145 0 0);
-  --radius: 0rem;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.456 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.888 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  color-scheme: light;
+  --column: 560px;
+  --paper: #fff;
+  --ink: #111;
+  --mid: #707070;
+  --rule: #e4e4e4;
+  --soft: #f5f5f5;
+  --orange: #d9480f;
+  --blue: #1d4ed8;
+  --purple: #7c3aed;
+  --teal: #0b7a75;
+  --green: #15803d;
+  --pen: #d6336c;
 }
 
 .dark {
-  --background: #0d0d10;
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklab(1 0 -0.00011 / 0.1);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+  --paper: #0e0e10;
+  --ink: #ededed;
+  --mid: #929292;
+  --rule: #2b2b2e;
+  --soft: #19191c;
+  --orange: #ff8f5c;
+  --blue: #86adff;
+  --purple: #bb9bff;
+  --teal: #4fd1c5;
+  --green: #6fd693;
+  --pen: #ff7eaa;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-doto: 'Doto', sans-serif;
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mid: var(--mid);
+  --color-rule: var(--rule);
+  --color-soft: var(--soft);
+  --color-orange: var(--orange);
+  --color-green: var(--green);
+  --color-pen: var(--pen);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    text-rendering: optimizeLegibility;
-  }
-
-  * {
-    @apply border-border;
+    scrollbar-gutter: stable;
   }
 
   body {
-    @apply text-foreground bg-background box-border min-h-screen w-full font-mono leading-relaxed antialiased;
-    background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-attachment: fixed;
+    @apply bg-paper text-ink overflow-x-clip text-base leading-[25px] antialiased sm:text-[15px] sm:leading-6;
+    font-weight: 450;
+  }
+
+  p,
+  h1 {
+    text-wrap: pretty;
+  }
+
+  button {
+    @apply cursor-pointer text-left;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
   }
 
   ::selection {
-    @apply bg-primary text-primary-foreground;
+    @apply bg-ink text-paper;
+  }
+
+  kbd {
+    @apply border-rule text-ink inline-block min-w-5 rounded-sm border border-b-2 px-1 py-0.5 text-center font-mono text-[11px] leading-3.5 font-medium;
   }
 }
 
 @layer components {
-  .section {
-    @apply border-border flex scroll-mt-24 flex-col gap-5 pt-2;
+  /* The underline sits on a span inside the link, so icons and arrows stay clean. */
+  .link {
+    text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.15s;
   }
 
-  .section-heading {
-    @apply text-foreground text-xl font-semibold tracking-tight md:text-2xl;
+  .link-soft {
+    text-decoration-color: var(--rule);
   }
 
-  .section-heading::before {
-    content: '#';
-    @apply text-muted-foreground mr-2 font-normal;
+  .link-dotted {
+    text-decoration-style: dotted;
+    text-decoration-color: var(--mid);
   }
 
-  .container {
-    @apply mx-auto w-full max-w-3xl px-4;
+  .group:hover .link {
+    text-decoration-color: currentColor;
   }
 
-  /* Blinking cursor animation */
-  @keyframes blink {
-    0%,
-    100% {
-      opacity: 1;
+  [aria-pressed='true'] .link-dotted {
+    color: var(--pen);
+    text-decoration-color: currentColor;
+  }
+
+  .dashes,
+  .dashes-top {
+    border: 0;
+    background: linear-gradient(90deg, var(--rule) 55%, transparent 0) 0 0 / 11px 1px repeat-x;
+  }
+
+  .dashes {
+    height: 1px;
+  }
+
+  .hang {
+    margin-bottom: 8px;
+
+    @media (min-width: 960px) {
+      position: absolute;
+      right: calc(100% + 24px);
+      width: 128px;
+      margin: 0;
+    }
+  }
+
+  /* What the agent marks. The highlight is drawn from left to right. */
+  mark {
+    color: inherit;
+    background: linear-gradient(color-mix(in srgb, var(--pen) 22%, transparent) 0 0) 0 0 / 0 100%
+      no-repeat;
+    box-decoration-break: clone;
+    transition: background-size 0.45s ease-out;
+
+    &.on {
+      background-size: 100% 100%;
     }
 
-    50% {
-      opacity: 0;
+    &.pointed {
+      background-color: color-mix(in srgb, var(--pen) 25%, transparent);
     }
   }
 
-  .animate-blink {
-    animation: blink 1s step-end infinite;
-  }
-
-  .kbd {
-    @apply border-border bg-muted text-muted-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-medium opacity-100 select-none;
+  .fade-in {
+    animation: fade-in 0.25s both;
   }
 }
 
-::view-transition-old(root),
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Someone opened a link to a project: don't flash the home page first. */
+.deep-link #root {
+  animation: fade-in 0.01s 2s both;
+}
+
+/* Moving between pages: the text fades, the dots stay and the name slides into place. */
+::view-transition-old(root) {
+  animation: fade-out 0.14s both;
+}
+
 ::view-transition-new(root) {
+  animation: fade-in 0.28s 0.05s both;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Changing theme: the whole page opens as one circle. */
+.theming * {
+  view-transition-name: none !important;
+}
+
+.theming::view-transition-old(root),
+.theming::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-background;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-muted-foreground/40 hover:bg-muted-foreground/60;
-  border: 2px solid var(--background);
-}
-
-::-webkit-scrollbar-corner {
-  @apply bg-background;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
 }

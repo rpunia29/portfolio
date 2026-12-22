@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
 
     <!-- Restore theme before first paint to avoid a flash of the wrong theme -->
     <script>
@@ -15,13 +15,14 @@
             document.documentElement.classList.add('dark');
           }
         } catch (e) {}
+        if (location.hash.length > 1) document.documentElement.classList.add('deep-link');
       })();
     </script>
 
-    <title>Rahul Punia | Full-Stack Developer (Go, TypeScript, Rust)</title>
+    <title>Rahul Punia</title>
     <meta
       name="description"
-      content="I'm Rahul Punia, a full-stack developer and B.Tech student at IIT Kharagpur. I build backends, real-time data pipelines, and AI agents. I made Rail Disha (live train tracking across India) and Extractous-Go. TypeScript, Go, Rust, Python."
+      content="I'm a developer and final-year student at IIT Kharagpur. I build AI agents and the systems behind them, at Brikby and on my own: Rail Disha, Extractous-Go and Machamp."
     />
     <meta
       name="keywords"
@@ -38,19 +39,19 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="mobile-web-app-capable" content="yes" />
 
-    <!-- Fonts: load early via <link> + preconnect, display=optional to avoid a swap-in layout shift (CLS) -->
+    <!-- Fonts: load early, display=optional so text never jumps when they arrive -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Doto:wght@100..900&display=optional"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=optional"
     />
 
     <!-- Open Graph / Social -->
-    <meta property="og:title" content="Rahul Punia | Full-Stack Developer" />
+    <meta property="og:title" content="Rahul Punia" />
     <meta
       property="og:description"
-      content="I'm a full-stack developer and B.Tech student at IIT Kharagpur. I build backends, real-time data pipelines, and AI agents. I made Rail Disha (live train tracking across India) and Extractous-Go."
+      content="I'm a developer and final-year student at IIT Kharagpur. I build AI agents and the systems behind them, at Brikby and on my own: Rail Disha, Extractous-Go and Machamp."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rpunia.com/" />
@@ -59,17 +60,17 @@
     <meta property="og:image" content="https://rpunia.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Rahul Punia, full-stack developer" />
+    <meta property="og:image:alt" content="Rahul Punia. I build AI agents and the systems behind them." />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rahul Punia | Full-Stack Developer" />
+    <meta name="twitter:title" content="Rahul Punia" />
     <meta
       name="twitter:description"
-      content="I'm a full-stack developer and B.Tech student at IIT Kharagpur. I build backends, real-time data pipelines, and AI agents. I made Rail Disha and Extractous-Go."
+      content="I'm a developer and final-year student at IIT Kharagpur. I build AI agents and the systems behind them, at Brikby and on my own: Rail Disha, Extractous-Go and Machamp."
     />
     <meta name="twitter:image" content="https://rpunia.com/og.png" />
-    <meta name="twitter:image:alt" content="Rahul Punia, full-stack developer" />
+    <meta name="twitter:image:alt" content="Rahul Punia. I build AI agents and the systems behind them." />
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -100,7 +101,7 @@
               "name": "Full-Stack Developer",
               "occupationalCategory": "15-1252.00"
             },
-            "description": "I'm a full-stack developer and B.Tech student at IIT Kharagpur. I build backends, real-time data pipelines, and AI agents.",
+            "description": "I'm a developer and final-year student at IIT Kharagpur. I build AI agents and the systems behind them.",
             "alumniOf": {
               "@type": "CollegeOrUniversity",
               "name": "Indian Institute of Technology Kharagpur"
@@ -130,14 +131,14 @@
             "@id": "https://rpunia.com/#website",
             "url": "https://rpunia.com",
             "name": "Rahul Punia",
-            "description": "My portfolio. I build backends, real-time data pipelines, and AI agents.",
+            "description": "My portfolio. I build AI agents and the systems behind them.",
             "publisher": { "@id": "https://rpunia.com/#person" },
             "inLanguage": "en"
           },
           {
             "@type": "WebApplication",
             "name": "Rail Disha",
-            "description": "Live train tracking for the Indian Railways network: real-time positions, timetables, station boards and punctuality history.",
+            "description": "A journey planner for Indian trains that knows which ones are running late.",
             "url": "https://disha.rpunia.com",
             "applicationCategory": "TravelApplication",
             "operatingSystem": "Web",
