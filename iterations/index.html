@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five portfolio takes</title>
+<meta name="claude:search" content="Five interactive design takes on a developer's portfolio site, switched from a strip along the top. Dots, Prose, Timetable, Panes and Margin share the same words and a monochrome terminal-leaning look, each with its own layout and animation. Prototype comparison, personal website mock-ups.">
+<style>
+:root{--bg:#faf9f6;--ink:#141414;--mid:#5c5b57;--rule:#dcdad3}
+:root.dark{--bg:#0d0d10;--ink:#f1f0ec;--mid:#a09f9b;--rule:#2a2a2f;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:13px/1 ui-monospace,Menlo,monospace}
+nav{display:flex;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;flex:none}
+a{flex:1 0 auto;display:grid;place-items:center;height:44px;padding:0 14px;color:var(--mid);text-decoration:none;box-shadow:inset 0 0 0 var(--ink);transition:box-shadow .2s,color .2s}
+a:hover{color:var(--ink)}a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+:focus-visible{outline:2px solid #2554ca;outline-offset:-3px}
+iframe{flex:1;width:100%;border:0;display:block}
+</style></head><body>
+<nav aria-label="Takes"></nav>
+<iframe title="Portfolio take"></iframe>
+<script>{
+const V=['dots','prose','timetable','panes','margin'],nav=document.querySelector('nav'),f=document.querySelector('iframe'),R=document.documentElement;
+let dark,cur;
+const read=()=>R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const paint=()=>R.classList.toggle('dark',dark);
+dark=read();paint();
+nav.innerHTML=V.map((v,i)=>`<a href="#${v}">${i+1} ${v[0].toUpperCase()+v.slice(1)}</a>`).join('');
+const show=()=>{const v=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];if(v===cur)return;cur=v;
+ [...nav.children].forEach((a,i)=>V[i]===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const n=document.createElement('iframe');n.title=`Portfolio take: ${v}`;n.allow='clipboard-write';n.src=`${V.indexOf(v)+1}-${v}.html#${dark?'dark':'light'}`;document.querySelector('iframe').replaceWith(n);n.onload=()=>n.contentWindow.focus()};
+const step=d=>location.hash=V[(V.indexOf(cur)+d+V.length)%V.length];
+addEventListener('hashchange',show);
+addEventListener('message',e=>{if(e.source!==document.querySelector('iframe').contentWindow)return;const m=e.data||{};if('dark'in m){dark=m.dark;paint()}if(m.step)step(m.step)});
+addEventListener('keydown',e=>{if(e.key==='[')step(-1);if(e.key===']')step(1)});
+const resync=()=>{dark=read();paint();document.querySelector('iframe').contentWindow.postMessage({setDark:dark},'*')};
+new MutationObserver(resync).observe(R,{attributeFilter:['data-theme']});
+show();
+}</script></body></html>

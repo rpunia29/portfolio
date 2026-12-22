@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahul Punia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+.home{max-width:920px;margin:auto;padding:40px 28px 90px}
+header{display:flex;justify-content:space-between;gap:20px;align-items:start;margin-bottom:36px}header button{flex:none}h1{font-size:32px;font-weight:600;letter-spacing:-.025em;margin-bottom:10px}header p{max-width:52ch}
+header button,.u{color:var(--mid);font-size:13px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.24em;white-space:nowrap}header button:hover{color:var(--ink)}
+.bd{background:#131316;color:#f3efe2;padding:18px;border-radius:6px;font-family:var(--mono);box-shadow:0 1px 0 #fff2 inset,0 18px 40px rgb(0 0 0/.16);overflow:hidden}
+.dark .bd{background:#17171b;box-shadow:0 0 0 1px #2a2a2f}
+.bd .top{display:flex;justify-content:space-between;font:500 13px var(--mono);color:#a7a294;padding:0 4px 12px}
+.bd button{display:flex;justify-content:space-between;gap:14px;width:100%;padding:5px 4px;border-radius:3px;position:relative}.bd button:focus-visible{outline-color:#f2bd2c}
+.w{display:flex;gap:2px}.w i{display:grid;place-items:center;width:18px;height:27px;background:linear-gradient(#26262b 49%,#0a0a0c 49%,#0a0a0c 52%,#202024 52%);border-radius:2px;font:500 15px/1 var(--mono);font-style:normal}
+.w i.f{animation:fl .09s linear}@keyframes fl{0%{transform:scaleY(.25);filter:brightness(1.7)}100%{transform:none}}
+.bd button:hover .w i,.bd button[aria-current=true] .w i{color:#f2bd2c}
+.ln{position:relative;margin-top:56px;padding-left:48px}
+.ln::before,.ln .dn{content:"";position:absolute;left:13px;top:12px;bottom:0;width:3px;background:var(--rule)}.ln .dn{background:var(--ink);bottom:auto;height:0}
+.tr{position:absolute;left:4px;top:0;width:21px;height:34px;z-index:2;will-change:transform}
+.st{position:relative;padding-bottom:40px}.st::before{content:"";position:absolute;left:-42px;top:6px;width:13px;height:13px;border:3px solid var(--mid);border-radius:50%;background:var(--bg);transition:border-color .2s,background .2s}.st.past::before{border-color:var(--ink)}.st.open::before{background:var(--dot);border-color:var(--ink)}
+.st>button{display:grid;grid-template-columns:1fr auto;gap:2px 20px;width:100%}.st h2{font-size:20px;font-weight:600;letter-spacing:-.015em;transition:translate .2s}.st>button:hover h2{translate:5px}.st time{color:var(--mid);font-variant-numeric:tabular-nums}.st .l{color:var(--mid);grid-column:1/-1}
+.bx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}.open .bx{grid-template-rows:1fr}.bx>div{overflow:hidden;visibility:hidden;transition:visibility .45s}.open .bx>div{visibility:visible}
+.in{padding:16px 1px 6px;display:grid;gap:16px}.in dl{display:flex;flex-wrap:wrap;gap:18px 36px}.in dt{font-size:24px;font-weight:550;letter-spacing:-.02em}.in dd{margin:0;color:var(--mid);font-size:13px;max-width:22ch;line-height:1.4}
+.in>p{max-width:62ch}.sm{color:var(--mid);font-size:13px}
+.end{padding-left:48px}.end p+p{margin-top:8px}
+@media(max-width:760px){.home{padding:28px 16px 72px}.bd{padding:12px 8px}.w i{width:calc((100vw - 74px)/22);max-width:22px;height:24px;font-size:13px;}.w{gap:1px}.w.r{display:none}.bd button{gap:8px;padding:4px 2px}.ln{padding-left:36px}.st::before{left:-30px}.st{padding-bottom:32px}.end{padding-left:36px}header{margin-bottom:26px}.st>button{grid-template-columns:1fr}}
+</style></head><body>
+<div class="home"><header><div><h1>Rahul Punia</h1><p>I build AI agents and the systems behind them, from IIT Kharagpur. I also built a tracker for every train in India, so here’s my work as a timetable.</p></div><button data-theme-toggle>Light or dark</button></header>
+<div class="bd"><div class="top"><span>Stops</span><span data-clock></span></div><div id="b"></div></div>
+<main class="ln" id="ln"><div class="dn"></div><svg class="tr" viewBox="0 0 21 34" aria-hidden="true"><path d="M3 4h15v23q0 6-7.500 6T3 27z" fill="var(--dot)"/><path d="M3 4h15v5H3z" fill="#fff" opacity=".55"/><path d="M5.500 24h10v4q-5 3-10 0z" fill="#131316"/><path d="M6 12h9M6 15h9M6 18h9" stroke="#131316" opacity=".45"/></svg></main>
+<div class="end"><p>Next stop, your inbox: <button class="u" style="font-size:inherit;color:inherit" data-copy>rpunia229@gmail.com</button></p><p class="sm" id="k"></p></div></div>
+<script src="shared/content.js"></script><script src="shared/trains.js"></script><script src="shared/base.js"></script><script src="shared/figs.js"></script>
+<script>
+{
+const Y = (id, code) => ({ ...item(id), code });
+const S = [Y('brikby', 'NOW'), Y('disha', '2026'), Y('neosophical', 'APR 26'), Y('extractous', 'OCT 25'), Y('gateway', 'JUN 25'), Y('jobfynder', 'NOV 24')];
+const F = { brikby: ['deed', 'runner', 'race'], disha: ['map'], neosophical: ['call'], extractous: ['extract'], gateway: ['gateway'], jobfynder: [] };
+const ST = { brikby: 'RUNNING', disha: 'RUNNING', neosophical: 'ARRIVED', extractous: 'RUNNING', gateway: 'ARRIVED', jobfynder: 'ARRIVED' };
+ST.extractous = 'ARRIVED';
+$('#k').innerHTML = ME.links.map(([t, u]) => ext(u, t)).join(', ');
+$('#ln').insertAdjacentHTML('beforeend', S.map((x) => `<section class="st" id="${x.id}"><button data-row aria-expanded="false"><h2>${x.name}</h2><time>${x.when}</time><span class="l">${x.line}</span></button><div class="bx"><div><div class="in"><p>${x.text}</p>${x.facts.length ? `<dl>${x.facts.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl>` : ''}${F[x.id].map((f) => `<figure data-f="${f}"></figure>`).join('')}${x.more.map((m) => `<p>${m}</p>`).join('')}<p class="sm">${x.stack.join(', ')}${x.url ? `. ${ext(x.url, x.url.replace('https://', '') + ' ↗')}` : ''}</p></div></div></div></section>`).join('')
+ + `<section class="st" id="earlier"><button data-row aria-expanded="false"><h2>Kharagpur, where it started</h2><time>2023 – 2027</time><span class="l">B.Tech at IIT Kharagpur, and the teams I built with there</span></button><div class="bx"><div><div class="in">${ME.earlier.map(([n, d, t]) => `<p>${n}, ${d}. <span class="mid">${t}</span></p>`).join('')}</div></div></div></section>`);
+
+// Split-flap board
+const A = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-';
+const cell = (s, n) => s.toUpperCase().padEnd(n).slice(0, n);
+$('#b').innerHTML = S.map((x) => `<button data-to="${x.id}" aria-label="${x.name}, ${x.when}">${[[x.code, 6, ''], [x.name, 16, ''], [x.stack[0], 11, 'r'], [ST[x.id], 7, 'r']].map(([t, n, k]) => `<span class="w ${k}" data-t="${cell(t, n)}">${'<i> </i>'.repeat(n)}</span>`).join('')}</button>`).join('');
+const flip = (el, far) => {
+  $$('.w', el).forEach((w, wi) => $$('i', w).forEach((n, i) => {
+    clearTimeout(n.t); const to = w.dataset.t[i], end = A.indexOf(to);
+    if (calm) return (n.textContent = to);
+    let k = Math.max(0, end - (far ? 7 + (i * 5 + wi * 3) % 9 : 4)); if (to === ' ' && !far) return;
+    const go = () => { n.textContent = to === ' ' ? ' ' : A[k]; n.classList.remove('f'); void n.offsetWidth; n.classList.add('f'); if (k++ < end && to !== ' ') n.t = setTimeout(go, 48); };
+    n.t = setTimeout(go, far ? wi * 160 + i * 34 : i * 14);
+  }));
+};
+const B = $$('#b button'); B.forEach((b, i) => { setTimeout(() => flip(b, 1), calm ? 0 : i * 130); b.onpointerenter = (e) => e.pointerType === 'mouse' && flip(b); });
+
+const T = $$('.st'), tr = $('.tr'), dn = $('.dn'), ln = $('#ln');
+const set = (s, on) => { s.classList.toggle('open', on); $('button', s).setAttribute('aria-expanded', on); if (on) $$('[data-f]', s).forEach((f) => { if (!f.dataset.on) { f.dataset.on = 1; FIG[f.dataset.f](f); } }); };
+T.forEach((s) => ($('button', s).onclick = () => set(s, !s.classList.contains('open'))));
+B.forEach((b) => (b.onclick = () => { const s = $('#' + b.dataset.to); set(s, true); scrollTo({ top: s.getBoundingClientRect().top + scrollY - innerHeight * .2, behavior: calm ? 'auto' : 'smooth' }); $('button', s).focus({ preventScroll: true }); }));
+set(T[0], true);
+
+// The train eases to wherever you are on the line, tilting a little with speed.
+let y = 0;
+const run = () => {
+  const r = ln.getBoundingClientRect(), max = r.height - 40, room = document.documentElement.scrollHeight - innerHeight, pr = room > 0 ? scrollY / room : 0;
+  const want = Math.min(max, Math.max(0, innerHeight * (.35 + pr * .4) - r.top)), d = want - y; y += calm ? d : d * .09;
+  tr.style.transform = `translateY(${y}px) scaleY(${1 + Math.min(.35, Math.abs(d) / 900)})`; dn.style.height = `${y}px`;
+  let cur; T.forEach((s) => { const p = s.offsetTop <= y + 14; s.classList.toggle('past', p); if (p) cur = s.id; });
+  B.forEach((b) => b.setAttribute('aria-current', b.dataset.to === cur && y > 4));
+  requestAnimationFrame(run);
+}; run();
+}
+</script></body></html>

@@ -163,7 +163,7 @@ async function main() {
             ],
           ),
           h('div', { display: 'flex', fontSize: 33, color: C.subtle, marginBottom: 18 }, 'Full-stack developer at IIT Kharagpur'),
-          h('div', { display: 'flex', fontSize: 26, color: C.muted, marginBottom: 28 }, 'Building Trano, live tracking for every train in India.'),
+          h('div', { display: 'flex', fontSize: 26, color: C.muted, marginBottom: 28 }, 'Building Rail Disha, live tracking for every train in India.'),
               h('div', { display: 'flex' }, STACK.map((t, i) => chip(t, i === STACK.length - 1))),
             ],
           ),

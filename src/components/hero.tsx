@@ -49,16 +49,14 @@ export default function Hero() {
 
       <div className="space-y-4 text-sm md:text-base">
         <p className="text-muted-foreground max-w-full leading-relaxed">
-          Full-stack developer and B.Tech student at{' '}
-          <span className="text-foreground font-medium">IIT Kharagpur</span>. These days I build AI
-          agents on Cloudflare Workers: one that pulls property records for due diligence, another
-          that turns meeting audio into tracked tasks. I also built{' '}
-          <InlineLink href="https://trano.rpunia.com">Trano</InlineLink> (live tracking for every
-          train in India) and{' '}
-          <InlineLink href="https://github.com/rpunia29/extractous-go">
-            Extractous-Go
-          </InlineLink>
-          , a document extraction library for Go.
+          Full-stack developer and final-year student at{' '}
+          <span className="text-foreground font-medium">IIT Kharagpur</span>. I build AI agents and
+          the systems behind them. At <InlineLink href="https://brikby.com">Brikby</InlineLink> I
+          lead one that checks property titles for lenders. I also built{' '}
+          <InlineLink href="https://disha.rpunia.com">Rail Disha</InlineLink> (live tracking for
+          every train in India) and{' '}
+          <InlineLink href="https://github.com/rpunia29/extractous-go">Extractous-Go</InlineLink>, a
+          document extraction library for Go.
         </p>
 
         <div className="space-y-2">

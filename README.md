@@ -35,3 +35,7 @@ pnpm deploy   # build + wrangler deploy to Cloudflare
 - Content lives in `src/constants/` (projects, experience, tech stack, contacts).
 - Theme is restored before first paint by an inline script in `index.html`; toggling uses the View Transitions API.
 - Press `Ctrl+K` (or `?`) on the site for the command menu.
+
+## Design takes
+
+`iterations/` holds five static prototypes of a redesign. They are not part of the build. Serve that folder and open `index.html`.

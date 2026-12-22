@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahul Punia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+.home{position:relative;max-width:1160px;margin:auto;padding:64px 28px 96px}
+.col{width:min(100%,520px);margin:auto;position:relative}
+.home>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.home>svg path{fill:none;stroke:var(--mid);opacity:.45;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s ease-out,opacity .15s,stroke .15s}.home>svg path.on{stroke-dashoffset:0}.home>svg path.hot{opacity:1;stroke:var(--ink);stroke-width:1.5}
+h1{font-size:30px;font-weight:600;letter-spacing:-.025em;margin-bottom:20px}.col h2{font-size:17px;font-weight:600;margin:48px 0 10px}.col p+p{margin-top:16px}.col{font-size:16px;line-height:1.7}
+.m{background:linear-gradient(var(--hi),var(--hi)) 0 100%/0% 38% no-repeat;transition:background-size .6s ease-out;border-radius:1px;cursor:default;color:inherit}.m.on{background-size:100% 38%}.m.hot{background-size:100% 100%}
+.nt{position:absolute;width:250px;font-size:13px;line-height:1.5;padding:2px 0;opacity:0;transition:opacity .5s,translate .5s}.nt.on{opacity:1}.nt.l{translate:-8px;text-align:right}.nt.r{translate:8px}.nt.on{translate:0}
+.nt b{display:block;font-weight:600}.nt span{color:var(--mid);transition:color .15s}.nt.hot span{color:var(--ink)}.nt button,.nt a{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.24em}.nt button:hover,.nt a:hover{text-decoration-color:currentColor}
+.nt canvas{width:120px;height:130px;margin:6px 0}.nt.l canvas{margin-left:auto}
+.bars{display:grid;gap:4px;margin:6px 0}.bars i{height:8px;background:var(--ink)}.bars i+i{background:var(--dot)}.nt.l .bars{justify-items:end}
+.n{padding:0 0 0 1px;font:500 11px var(--mono);vertical-align:super;line-height:0;display:none}
+.mk{display:flex;justify-content:space-between;color:var(--mid);font-size:13px;margin-bottom:44px}.mk button:hover{color:var(--ink)}.mk button{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.24em}
+.nm{font-weight:600}
+@media(max-width:1090px){.home>svg{display:none}.home{padding:40px 20px 72px}.nt{position:static;width:auto;text-align:left!important;margin:10px 0 0;padding:0 0 0 14px;border-left:2px solid var(--hi)}.nt.l canvas{margin-left:0}.nt.l .bars{justify-items:start}.nt{opacity:1;translate:0!important}}.col .nt+p{margin-top:16px}
+</style></head><body>
+<div class="home"><svg aria-hidden="true"></svg><main class="col"><div class="mk"><span>Kharagpur, <span data-clock></span></span><button data-theme-toggle>Light or dark</button></div></main></div><main class="case" hidden></main>
+<script src="shared/content.js"></script><script src="shared/trains.js"></script><script src="shared/base.js"></script><script src="shared/figs.js"></script>
+<script>
+{
+// At Brikby every finding carries its evidence. This page does the same.
+const op = (id, t) => `<a href="#${id}" data-open="${id}"><span data-name>${t}</span></a>`;
+const N = [], m = (side, t, note) => { N.push([side, note]); return `<mark class="m" data-n="${N.length - 1}">${t}</mark>`; };
+const T = [
+  ['h1', 'Rahul Punia'],
+  ['p', `I build AI agents and the systems behind them. I’m in my ${m('r', 'final year at IIT Kharagpur', '<b>Class of 2027</b><span>B.Tech (Hons.), Biotechnology and Biochemical Engineering. The code is a side effect.</span>')}, and at work I make agents show their evidence. It seemed fair to do the same here.`],
+  ['h2', 'Brikby'],
+  ['p', `I lead an agent that checks property titles for lenders. It reads the deeds, searches government records, and is now ${m('l', '3x+ more accurate', '<b>Than its first version</b><span>From better tools, clearer instructions and tighter schemas. It also makes up to 90% fewer tool calls.</span> <button data-open="brikby">Watch it read a deed</button>')} than when it started.`],
+  ['p', `I also rewrote the platform around it, and the ${m('r', 'first paint takes about 300 ms', '<b>1.5 s before, 300 ms after</b><span class="bars"><i style="width:200px"></i><i style="width:40px"></i></span><span>Performance score from about 74 to 98.</span>')}. The service that talks to the land-record portals is written in Go, and its ${m('l', 'core logic is model-checked', '<b>In TLA+</b><span>A model checker tries the orderings a test would never think of.</span>')}.`],
+  ['h2', 'Neosophical Labs'],
+  ['p', `I built a self-hosted virtual office, and an agent that ${m('r', 'turns live calls into tasks', '<b>Nobody takes notes</b><span>LiveKit for the call, Whisper for the words.</span> <button data-open="neosophical">Play a call</button>')}.`],
+  ['h2', 'Rail Disha'],
+  ['p', `This one is mine alone. It shows ${m('l', 'every running train in India', '<canvas></canvas><b>2,236 trains</b><span>22 December 2026, 5:53 pm. Yellow is an hour late or more.</span> <button data-open="disha">Look closer</button>')}, and tells you when yours will arrive. For trains under 30 minutes away, it’s usually ${m('r', 'off by 2.7 minutes', '<b>Median error</b><span>Measured on 1.3 million real predictions.</span>')}. People found it: ${m('l', '1.74 million Google impressions', '<b>In two months</b><span>And 8,700+ clicks. The best day had 102,000+ impressions.</span>')}.`],
+  ['h2', 'Open source'],
+  ['p', `Extractous-Go pulls text out of ${m('r', '60+ file formats', '<b>Rust core, Go library</b><span>With OCR for scans.</span> <button data-open="extractous">Try three of them</button>')}. Before that came an ${op('gateway', 'API gateway')}, a ${ext('https://form-builder-bj3.pages.dev', 'form builder')} and a ${ext('https://github.com/rpunia29/devmetrics', 'VS Code extension')} that tracks your coding without sending it anywhere.`],
+  ['p', `Earlier still, on college teams, I wrote ${m('l', 'a backend that flies drones', '<b>Inter IIT Tech Meet, Dec 2024</b><span>Real ones, with live telemetry.</span>')}.`],
+  ['h2', 'Say hi'],
+  ['p', `<button data-copy style="text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.24em">${ME.email}</button>, or ${ME.links.map(([t, u]) => ext(u, t)).join(', ')}.`],
+];
+const col = $('.col'), home = $('.home'), svg = $('.home>svg');
+col.insertAdjacentHTML('beforeend', T.map(([t, h]) => `<${t}>${h}</${t}>`).join(''));
+const M = $$('.m');
+const notes = N.map(([side, h], i) => { const a = document.createElement('aside'); a.className = `nt ${side}`; a.innerHTML = h; let at = M[i].closest('p'); while (at.nextElementSibling?.matches('.nt')) at = at.nextElementSibling; at.after(a); return a; });
+const lines = N.map(() => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('pathLength', 1); svg.append(p); return p; });
+const cv = $('.nt canvas'), dc = () => cv.clientWidth && plot(cv); onTheme(dc);
+
+// Notes sit level with their claim, pushed down only when they would collide.
+const lay = () => {
+  if (home.hidden) return; dc();
+  if (innerWidth <= 1090) return notes.forEach((n) => (n.style.cssText = ''));
+  const H = home.getBoundingClientRect(), C = col.getBoundingClientRect(), end = { l: 0, r: 0 };
+  notes.forEach((n, i) => {
+    const s = N[i][0], rs = M[i].getClientRects(), r = s === 'l' ? rs[rs.length - 1] : rs[0], y = Math.max(r.top - C.top + 2, end[s]);
+    n.style.top = `${y}px`; n.style[s === 'l' ? 'right' : 'left'] = `${C.width + 46}px`; end[s] = y + n.offsetHeight + 22;
+    const ny = C.top - H.top + y + 12, by = r.bottom - H.top - 1, edge = s === 'l' ? C.left - H.left : C.right - H.left, a = s === 'l' ? r.left - H.left : r.right - H.left, d = s === 'l' ? -1 : 1;
+    lines[i].in = `M${a} ${by}L`; lines[i].out = `${edge + d * 8} ${by}L${edge + d * 24} ${ny}L${edge + d * 38} ${ny}`; lines[i].setAttribute('d', 'M' + lines[i].out);
+  });
+};
+const io = new IntersectionObserver((E) => E.forEach((e) => { if (!e.isIntersecting) return; const i = M.indexOf(e.target); io.unobserve(e.target); setTimeout(() => [M[i], notes[i], lines[i]].forEach((x) => x.classList.add('on')), calm ? 0 : 150 + (i % 3) * 220); }), { rootMargin: '0px 0px -8% 0px' });
+M.forEach((x) => io.observe(x));
+const hot = (i, on) => { if (lines[i].out) lines[i].setAttribute('d', (on ? lines[i].in : 'M') + lines[i].out); [M[i], notes[i], lines[i]].forEach((x) => x.classList.toggle('hot', on)); };
+[M, notes].forEach((A) => A.forEach((x, i) => { x.onpointerenter = () => hot(i, true); x.onpointerleave = () => hot(i, false); }));
+new ResizeObserver(lay).observe(home); document.fonts.ready.then(lay); window.onCase = (id) => id || lay(); clock();
+}
+</script></body></html>

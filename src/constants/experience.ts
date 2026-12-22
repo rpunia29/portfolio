@@ -9,14 +9,16 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     title: 'Backend Developer',
     company: 'Brikby',
+    duration: 'Jun 2026 – Present',
     description:
-      "Building the land-records agent behind Brikby's AI property due-diligence platform: agentic workers that pull encumbrance certificates, market values and property-tax records from Indian government portals and turn them into clean, typed APIs. Also shipped core backend for the main brikby.com platform, all on Cloudflare Workers with Hono, D1, R2, KV and Durable Objects.",
+      'Leading an AI agent that checks property titles for lenders: it reads deeds, searches government land records and writes reports with evidence behind every finding. It is 3x+ more accurate than its first version, with up to 90% fewer tool calls. Also rewrote the core platform, cutting first paint from about 1.5 s to 300 ms, and built the Go MCP server that gives agents one interface to the land-record portals.',
   },
   {
     title: 'Full‑Stack Developer',
     company: 'Neosophical Labs',
+    duration: 'Apr 2026 – Jun 2026',
     description:
-      'Building Ahoum, a self-hosted virtual-office platform: a WorkAdventure world with LiveKit audio/video, Authentik SSO and Plane task management, deployed on Coolify behind Cloudflare. Also built office-scribe, a bot that turns meeting audio into Plane issues through Groq Whisper and an LLM pipeline.',
+      'Built a self-hosted virtual office with video calls, single sign-on and task management in one workspace, an AI meeting agent that turns live calls into tracked tasks, and a Flutter app that brings the calls to web and Android.',
   },
   {
     title: 'Backend Developer',

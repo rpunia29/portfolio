@@ -2,14 +2,23 @@ import type { Project } from '@/types/project';
 
 export const PROJECTS: Project[] = [
   {
-    id: 'trano',
-    name: 'Trano',
-    tagline: 'Live Train Tracking for Indian Railways',
+    id: 'rail-disha',
+    name: 'Rail Disha',
+    tagline: 'Live Train Tracking for India',
     blurb:
-      "Tracks every train on the Indian Railways network in real time: live positions, timetables, station boards, coach layouts and punctuality history. A Go backend to pull the national feed, indexes positions on Uber's H3 grid, and streams Protobuf to a React map built on MapLibre and deck.gl.",
-    stack: ['Go', 'PostgreSQL', 'Protobuf', 'Uber H3', 'React', 'TanStack Start', 'MapLibre', 'deck.gl'],
+      'Live tracking, arrival times and journey planning for every running train in India, built and launched solo. It reached 1.74 million Google impressions in two months, and its arrival times have a 2.7-minute median error for trains under 30 minutes away. A Go backend handles 8,400+ train runs a day, and the McRAPTOR planner learns from real delays to predict your odds of making each connection.',
+    stack: [
+      'Go',
+      'SQLite',
+      'Parquet',
+      'React',
+      'TanStack Start',
+      'MapLibre',
+      'deck.gl',
+      'Cloudflare Workers',
+    ],
     links: {
-      live: 'https://trano.rpunia.com',
+      live: 'https://disha.rpunia.com',
     },
   },
   {
@@ -17,7 +26,7 @@ export const PROJECTS: Project[] = [
     name: 'Extractous Go',
     tagline: 'Document Extraction Library',
     blurb:
-      'A multi-format document extraction library for Go that binds a Rust core over CGO. It streams large files instead of loading them whole, parses formats through Apache Tika, and reads scanned documents with Tesseract OCR.',
+      'A Go library that extracts text from 60+ file formats. It binds a Rust core over CGO. It streams large files instead of loading them whole, parses formats through Apache Tika, and reads scanned documents with Tesseract OCR.',
     stack: ['Go', 'Rust', 'CGO', 'Apache Tika', 'Tesseract', 'GitHub Actions'],
     links: {
       code: 'https://github.com/rpunia29/extractous-go',

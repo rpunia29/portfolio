@@ -72,7 +72,7 @@ export const TECH_STACK: TechCategory[] = [
       { name: 'Drizzle', icon: svgl('drizzle-orm_light'), iconDark: svgl('drizzle-orm_dark') },
       { name: 'Mongoose', icon: simpleIcon('mongoose') },
       // Formats & services
-      { name: 'Protobuf' }
+      { name: 'Protobuf' },
     ],
   },
   {
