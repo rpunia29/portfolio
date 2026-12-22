@@ -14,6 +14,7 @@ export function ProjectName({ id, underline = false }: { id: ProjectId; underlin
   const { name, color } = projectById(id);
   return (
     <span
+      data-name
       className="inline-block whitespace-nowrap"
       style={{ color, viewTransitionName: `name-${id}` }}
     >

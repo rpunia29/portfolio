@@ -1,11 +1,11 @@
 import type { ProjectId } from '@/content';
 
-export type SignId = 'hi' | ProjectId;
+export type SignId = 'hi' | 'none' | ProjectId;
 
 export const SIGN_SIZE = 13;
 
 /** Thirteen by thirteen pictures. One row per line, # is a lit dot. */
-const DRAWN: Record<SignId, string> = {
+const DRAWN: Record<Exclude<SignId, 'none'>, string> = {
   hi: `
 .............
 .#.......##..
@@ -92,9 +92,9 @@ const DRAWN: Record<SignId, string> = {
 ......#......`,
 };
 
-export const SIGNS = Object.fromEntries(
-  Object.entries(DRAWN).map(([id, rows]) => [
-    id,
-    [...rows.replaceAll('\n', '')].map((c) => c === '#'),
-  ]),
-) as Record<SignId, boolean[]>;
+const lit = (rows: string) => [...rows.replaceAll('\n', '')].map((c) => c === '#');
+
+export const SIGNS = {
+  none: Array<boolean>(SIGN_SIZE * SIGN_SIZE).fill(false),
+  ...Object.fromEntries(Object.entries(DRAWN).map(([id, rows]) => [id, lit(rows)])),
+} as Record<SignId, boolean[]>;

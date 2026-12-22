@@ -1,58 +1,143 @@
-import type { Cursor } from '@/lib/use-agent';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { BLEED, releaseSwarm } from '@/lib/agent-swarm';
+import { prefersReducedMotion } from '@/lib/motion';
+import type { SignId } from '@/lib/signs';
 
-export function AgentCursor({ cursor }: { cursor: Cursor | null }) {
-  if (!cursor) return null;
+type Props = {
+  host: RefObject<HTMLElement | null>;
+  onSign: (sign: SignId | null) => void;
+  onFact: (fact: number) => void;
+  onAnswer: () => void;
+};
+
+/** The swarm itself. It exists only from take-off to landing. */
+export function AgentSwarm({ host, onSign, onFact, onAnswer }: Props) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [flying, setFlying] = useState(true);
+
+  useEffect(() => {
+    if (!flying) return;
+    if (prefersReducedMotion()) {
+      onFact(3);
+      onAnswer();
+      return;
+    }
+    onSign('none');
+    const stop = releaseSwarm({
+      host: host.current!,
+      canvas: canvas.current!,
+      onFact,
+      onAnswer,
+      onHome: () => {
+        onSign(null);
+        // Overlap for a moment while the real sign fills in underneath.
+        setTimeout(() => setFlying(false), 260);
+      },
+    });
+    return () => {
+      stop();
+      onSign(null);
+    };
+  }, [flying, host, onSign, onFact, onAnswer]);
+
+  if (!flying) return null;
   return (
-    <div
+    <canvas
+      ref={canvas}
       aria-hidden="true"
-      className="text-pen fade-in pointer-events-none absolute top-0 left-0 z-10 transition-transform duration-500 ease-in-out"
-      style={{ transform: `translate(${cursor.x}px, ${cursor.y}px)` }}
-    >
-      <svg viewBox="0 0 18 18" className="block size-[18px]">
-        <path d="M2 2l5 14 2.5-6L16 7.5z" fill="currentColor" />
-      </svg>
-      <span className="bg-pen text-paper absolute top-[15px] left-3.5 px-1.5 text-xs leading-5 whitespace-nowrap">
-        {cursor.says}
-      </span>
-    </div>
+      className="pointer-events-none absolute z-10"
+      style={{
+        inset: -BLEED,
+        width: `calc(100% + ${BLEED * 2}px)`,
+        height: `calc(100% + ${BLEED * 2}px)`,
+      }}
+    />
   );
 }
 
-function Source({ fact, onPoint }: { fact: number; onPoint: (fact: number) => void }) {
-  return (
-    <button
-      type="button"
-      className="text-pen px-0.5 py-1 font-mono text-xs"
-      aria-label={`Show source ${fact}`}
-      onPointerEnter={() => onPoint(fact)}
-      onPointerLeave={() => onPoint(0)}
-      onFocus={() => onPoint(fact)}
-      onBlur={() => onPoint(0)}
-    >
-      [{fact}]
-    </button>
-  );
-}
+/** Three claims, each followed by the number of the fact behind it. */
+const CLAIMS = ['Yes. Leads an agent at work', 'runs a live product', 'and publishes open source'];
 
-/** Always in the page so it can open smoothly. It closes at once, so nothing measures it mid-way. */
+/** The answer, one word at a time. The swarm says each word by passing over it. */
 export function AgentAnswer({ open, onPoint }: { open: boolean; onPoint: (fact: number) => void }) {
   return (
     <div
-      data-answer
       aria-live="polite"
       className={`grid ${open ? 'grid-rows-[1fr] transition-[grid-template-rows] duration-350 ease-out' : 'grid-rows-[0fr]'}`}
     >
       <div className="overflow-hidden">
         {open && (
-          <p className="border-pen mt-5 border-l-2 pl-3.5">
-            <span className="text-mid">Should you talk to Rahul?</span>
-            <br />
-            Yes. Leads an agent at work <Source fact={1} onPoint={onPoint} />, runs a live product{' '}
-            <Source fact={2} onPoint={onPoint} /> and publishes open source{' '}
-            <Source fact={3} onPoint={onPoint} />.
-          </p>
+          <div className="pt-6 pb-1">
+            <p className="text-mid">Should you talk to Rahul?</p>
+            <p>
+              {CLAIMS.map((claim, i) => (
+                <Fragment key={claim}>
+                  {claim.split(' ').map((word) => (
+                    <Fragment key={word}>
+                      <span data-say className="say">
+                        {word}
+                      </span>{' '}
+                    </Fragment>
+                  ))}
+                  <span data-say className="say">
+                    <button
+                      type="button"
+                      data-source={i + 1}
+                      aria-label={`Show source ${i + 1}`}
+                      className="text-pen hover:bg-pen hover:text-paper focus-visible:bg-pen focus-visible:text-paper -mx-0.5 rounded-xs px-1 font-mono text-xs transition-colors"
+                      onPointerEnter={() => onPoint(i + 1)}
+                      onPointerLeave={() => onPoint(0)}
+                      onFocus={() => onPoint(i + 1)}
+                      onBlur={() => onPoint(0)}
+                    >
+                      {i + 1}
+                    </button>
+                    {i === 0 ? ', ' : i === 1 ? ' ' : '.'}
+                  </span>
+                </Fragment>
+              ))}
+            </p>
+          </div>
         )}
       </div>
     </div>
+  );
+}
+
+/** A thread from a source number up to the words it came from. */
+export function Thread({ fact, host }: { fact: number; host: RefObject<HTMLElement | null> }) {
+  const [path, setPath] = useState('');
+
+  useLayoutEffect(() => {
+    const page = host.current!;
+    const origin = page.getBoundingClientRect();
+    const from = page.querySelector(`[data-source="${fact}"]`)!.getBoundingClientRect();
+    const lines = page.querySelector(`[data-fact="${fact}"]`)!.getClientRects();
+    const to = lines[lines.length - 1];
+    const x1 = from.left + from.width / 2 - origin.left;
+    const y1 = from.top - origin.top;
+    const x2 = to.left + to.width / 2 - origin.left;
+    const y2 = to.bottom + 2 - origin.top;
+    const bend = (y1 - y2) * 0.5;
+    setPath(`M${x1} ${y1}C${x1} ${y1 - bend} ${x2} ${y2 + bend} ${x2} ${y2}`);
+  }, [fact, host]);
+
+  return (
+    <svg
+      aria-hidden="true"
+      className="text-pen pointer-events-none absolute inset-0 z-10 size-full overflow-visible"
+    >
+      {path && (
+        <path
+          key={path}
+          d={path}
+          pathLength={1}
+          className="draw"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+        />
+      )}
+    </svg>
   );
 }

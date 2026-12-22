@@ -40,6 +40,8 @@
   --color-rule: var(--rule);
   --color-soft: var(--soft);
   --color-orange: var(--orange);
+  --color-blue: var(--blue);
+  --color-teal: var(--teal);
   --color-green: var(--green);
   --color-pen: var(--pen);
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -105,42 +107,135 @@
     text-decoration-color: currentColor;
   }
 
-  .dashes,
-  .dashes-top {
+  .dashes {
+    height: 1px;
     border: 0;
     background: linear-gradient(90deg, var(--rule) 55%, transparent 0) 0 0 / 11px 1px repeat-x;
   }
 
-  .dashes {
-    height: 1px;
+  .tab {
+    @apply text-mid aria-pressed:text-ink underline decoration-transparent underline-offset-4 transition-colors aria-pressed:decoration-current;
   }
 
-  .hang {
-    margin-bottom: 8px;
-
-    @media (min-width: 960px) {
-      position: absolute;
-      right: calc(100% + 24px);
-      width: 128px;
-      margin: 0;
-    }
+  /* Pictures are wider than the text, and centred on it. */
+  .wide {
+    --wide: min(880px, 100vw - 40px);
+    width: var(--wide);
+    margin-inline: calc((100% - var(--wide)) / 2);
   }
 
-  /* What the agent marks. The highlight is drawn from left to right. */
+  .deed {
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.12),
+      0 8px 20px rgb(0 0 0 / 0.1);
+    transition: transform 0.45s cubic-bezier(0.22, 1.3, 0.36, 1);
+  }
+
+  /* ---------- The agent ---------- */
+
+  /* A marker stroke, a little shorter than the line and softer at the ends. */
   mark {
+    --stroke: color-mix(in srgb, var(--pen) 24%, transparent);
+    margin-inline: -3px;
+    padding: 1px 3px;
+    border-radius: 3px 7px 4px 8px;
     color: inherit;
-    background: linear-gradient(color-mix(in srgb, var(--pen) 22%, transparent) 0 0) 0 0 / 0 100%
+    background: linear-gradient(100deg, transparent, var(--stroke) 3% 98%, transparent) 0 0 / 0 100%
       no-repeat;
     box-decoration-break: clone;
-    transition: background-size 0.45s ease-out;
+    transition:
+      background-size 0.5s cubic-bezier(0.3, 0.7, 0.2, 1),
+      box-shadow 0.2s;
 
     &.on {
       background-size: 100% 100%;
     }
 
     &.pointed {
-      background-color: color-mix(in srgb, var(--pen) 25%, transparent);
+      box-shadow: 0 0 0 1.5px var(--pen);
     }
+  }
+
+  [data-intro] {
+    transition: color 0.4s;
+  }
+
+  [data-reading] [data-intro] {
+    color: color-mix(in srgb, var(--ink) 32%, var(--paper));
+  }
+
+  .say {
+    opacity: 0;
+    transition: opacity 0.25s;
+
+    &.said {
+      opacity: 1;
+    }
+  }
+
+  .draw {
+    stroke-dasharray: 1;
+    animation: draw 0.4s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+
+  /* ---------- The systems ---------- */
+
+  [data-xray] [data-page] > :not(:last-child) {
+    opacity: 0.45;
+    transition: opacity 0.5s;
+  }
+
+  .scan {
+    position: absolute;
+    top: 0;
+    left: -16px;
+    right: -16px;
+    height: 72px;
+    margin-top: -72px;
+    border-bottom: 1.5px solid var(--pen);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--pen) 9%, transparent));
+    animation: scan 0.95s linear both;
+  }
+
+  /* Four corners instead of a full box. */
+  .corners {
+    --line: linear-gradient(var(--pen) 0 0);
+    position: absolute;
+    inset: 0;
+    background:
+      var(--line) 0 0 / 9px 1.5px,
+      var(--line) 0 0 / 1.5px 9px,
+      var(--line) 100% 0 / 9px 1.5px,
+      var(--line) 100% 0 / 1.5px 9px,
+      var(--line) 0 100% / 9px 1.5px,
+      var(--line) 0 100% / 1.5px 9px,
+      var(--line) 100% 100% / 9px 1.5px,
+      var(--line) 100% 100% / 1.5px 9px;
+    background-repeat: no-repeat;
+    animation: snap 0.35s var(--wait) cubic-bezier(0.22, 1.4, 0.36, 1) both;
+  }
+
+  .wire {
+    transform-origin: left;
+    animation: grow 0.35s calc(var(--wait) + 0.12s) ease-out both;
+  }
+
+  .note {
+    animation: fade-in 0.3s calc(var(--wait) + 0.35s) both;
+  }
+
+  /* ---------- Project pictures ---------- */
+
+  .nod {
+    animation: nod 0.36s ease-in-out infinite alternate;
+  }
+
+  .progress {
+    animation: grow 4.5s linear both;
+  }
+
+  .screens:hover .progress {
+    animation-play-state: paused;
   }
 
   .fade-in {
@@ -151,6 +246,50 @@
 @keyframes fade-in {
   from {
     opacity: 0;
+  }
+}
+
+::highlight(agent-read) {
+  color: var(--ink);
+}
+
+::highlight(agent-fresh) {
+  color: var(--pen);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes snap {
+  from {
+    opacity: 0;
+    transform: scale(1.04, 1.3);
+  }
+}
+
+@keyframes scan {
+  85% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(var(--to));
+  }
+}
+
+@keyframes nod {
+  to {
+    transform: translateY(-2px);
   }
 }
 
@@ -197,5 +336,9 @@
     animation-duration: 0.001ms !important;
     animation-delay: 0s !important;
     transition-duration: 0.001ms !important;
+  }
+
+  .say {
+    opacity: 1;
   }
 }

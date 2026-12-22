@@ -2,21 +2,18 @@ export type ProjectId = 'brikby' | 'neosophical' | 'rail-disha' | 'extractous-go
 
 export type Shot = { src: string; label: string };
 
-export type Section =
-  | { label: string; text: string }
-  | { label: string; shots: Shot[] }
-  | { label: string; demo: 'pipeline' };
-
 export type Project = {
   id: ProjectId;
   name: string;
   /** One of the colour tokens in index.css. */
   color: string;
-  /** Shown at the top right when there is nothing to link to. */
-  kind: string;
+  role: string;
   link?: { href: string; label: string };
   line: string;
-  sections: Section[];
+  /** A few short paragraphs under the picture. */
+  story: string[];
+  /** Real screens. Projects without them get a drawn picture instead. */
+  shots?: Shot[];
 };
 
 export const EMAIL = 'rpunia229@gmail.com';
@@ -32,88 +29,60 @@ export const PROJECTS: Project[] = [
     id: 'brikby',
     name: 'Brikby',
     color: 'var(--orange)',
-    kind: 'Work',
+    role: 'Backend developer, since June 2026',
     link: { href: 'https://brikby.com', label: 'brikby.com' },
     line: 'An AI agent that finds out who really owns a piece of land.',
-    sections: [
-      {
-        label: 'The problem',
-        text: 'Before a lender gives a loan against a property, somebody has to work out who really owns it. That means old deeds, government records and a lot of careful reading.',
-      },
-      {
-        label: 'The agent',
-        text: 'It reads the deeds, searches the records and writes a report. Every finding points back to the page it came from, so a person can check it.',
-      },
-      { label: 'My part', text: 'I lead the agent.' },
+    story: [
+      'Before a lender gives a loan against a property, somebody has to work out who really owns it. That means old deeds, government records and a lot of careful reading.',
+      'I lead the agent that does the reading. Every finding points back to the page it came from, so a person can check it.',
     ],
   },
   {
     id: 'neosophical',
     name: 'Neosophical Labs',
     color: 'var(--purple)',
-    kind: 'Work',
-    line: 'A virtual office with an agent that turns calls into tasks.',
-    sections: [
-      {
-        label: 'The office',
-        text: 'Video calls, sign-on and tasks in one place, running on the company’s own servers.',
-      },
-      {
-        label: 'The agent',
-        text: 'It sits in on a call and listens for things people agree to do. When the call ends, they’re already on the board.',
-      },
+    role: 'Full-stack developer, April to June 2026',
+    line: 'An office on the internet, with an agent that takes the notes.',
+    story: [
+      'I built a virtual office with video calls and tasks in one place, running on the company’s own servers.',
+      'An agent sits in on each call and listens for things people agree to do. By the time everyone hangs up, they’re on the board.',
     ],
   },
   {
     id: 'rail-disha',
     name: 'Rail Disha',
     color: 'var(--blue)',
-    kind: 'My project',
+    role: 'My own project',
     link: { href: 'https://disha.rpunia.com', label: 'disha.rpunia.com' },
-    line: 'A journey planner for Indian trains that knows which ones are running late.',
-    sections: [
-      {
-        label: 'What it does',
-        text: 'Tell it where you’re going and it works out the trains, using where they are right now and not only the timetable.',
-      },
-      {
-        label: 'A look',
-        shots: [
-          { src: 'shots/rail-disha.jpg', label: 'Home' },
-          { src: 'shots/rail-disha-route.jpg', label: 'Between two cities' },
-          { src: 'shots/rail-disha-map.jpg', label: 'Live map' },
-        ],
-      },
-      { label: 'Made by', text: 'Just me, from the data to the design.' },
+    line: 'A journey planner that knows which trains are running late.',
+    story: [
+      'Tell it where in India you’re going and it works out the trains, using where they are right now and not only the timetable.',
+      'I made all of it, from the data to the design.',
+    ],
+    shots: [
+      { src: 'shots/rail-disha.jpg', label: 'Home' },
+      { src: 'shots/rail-disha-route.jpg', label: 'Between cities' },
+      { src: 'shots/rail-disha-map.jpg', label: 'Live map' },
     ],
   },
   {
     id: 'extractous-go',
     name: 'Extractous-Go',
     color: 'var(--teal)',
-    kind: 'Open source',
-    link: { href: 'https://github.com/rpunia29/extractous-go', label: 'GitHub' },
-    line: 'A Go library that pulls the text out of almost any file.',
-    sections: [
-      {
-        label: 'What it does',
-        text: 'Give it a PDF, a spreadsheet or a photo of a page and you get plain text back.',
-      },
-      { label: 'How', text: 'The heavy work happens in Rust, but you only ever see Go.' },
-    ],
+    role: 'Open source',
+    link: { href: 'https://github.com/rpunia29/extractous-go', label: 'Read the code' },
+    line: 'Give it almost any file and get the words back.',
+    story: ['It’s a library for Go. The heavy work happens in Rust, but you only ever see Go.'],
   },
   {
     id: 'machamp',
     name: 'Machamp',
     color: 'var(--green)',
-    kind: 'Prototype',
+    role: 'Prototype',
     line: 'My attempt at formally verified MCP servers.',
-    sections: [
-      {
-        label: 'The idea',
-        text: 'An MCP server connects an agent to somebody else’s system, and those break without warning. I want the portal’s state, the assumptions and the parsers all formally checked, with the parsers fuzz tested too, before anything reaches the agent.',
-      },
-      { label: 'Try it', demo: 'pipeline' },
+    story: [
+      'An MCP server connects an agent to somebody else’s system, and those break without warning.',
+      'I want the portal’s state, the assumptions and the parsers all formally checked, with the parsers fuzz tested too, before anything reaches the agent.',
     ],
   },
 ];

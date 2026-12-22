@@ -1,10 +1,25 @@
-import { useEffect, useLayoutEffect, useState, type RefObject } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type RefObject,
+} from 'react';
 import { dotStats } from '@/lib/dot-engine';
 
-type Note = { left: number; top: number; width: number; height: number; text: string };
+type Box = { id: string; left: number; top: number; width: number; height: number };
 
-/** Everything here is measured from the live page, so it stays true. */
-function facts(host: HTMLElement): Record<string, string> {
+const NAMES: Record<string, string> = {
+  dots: 'Dots',
+  intro: 'Words',
+  time: 'Clock',
+  list: 'List',
+  foot: 'All of it',
+};
+
+/** Things that can be read once. The rest are read live, below. */
+function still(host: HTMLElement): Record<string, string> {
   const paint = performance.getEntriesByName('first-contentful-paint')[0];
   const files = [
     ...performance.getEntriesByType('navigation'),
@@ -12,15 +27,16 @@ function facts(host: HTMLElement): Record<string, string> {
   ] as PerformanceResourceTiming[];
   const kilobytes = files.reduce((sum, f) => sum + (f.encodedBodySize || 0), 0) / 1024;
   return {
-    dots: `${dotStats.count} dots, ${dotStats.frames} frames drawn`,
-    intro: paint ? `on screen in ${Math.round(paint.startTime)} ms` : 'sent as plain HTML',
-    time: 'checked every 15 seconds',
-    list: `${host.querySelectorAll('*').length} elements on this page`,
+    intro: paint ? `here in ${Math.round(paint.startTime)} ms` : 'here before the code',
+    list: `${host.querySelectorAll('[data-note="list"] li').length} rows, one highlight`,
     foot: `${files.length} files, ${Math.round(kilobytes)} kB`,
   };
 }
 
-/** Boxes over the page, each with a note about what is running underneath. */
+/**
+ * An x-ray of the page. A line sweeps down and leaves each part outlined and wired
+ * to the margin, with a live reading of what that part is doing.
+ */
 export default function SystemsLens({
   host,
   onClose,
@@ -28,26 +44,30 @@ export default function SystemsLens({
   host: RefObject<HTMLElement | null>;
   onClose: () => void;
 }) {
-  const [notes, setNotes] = useState<Note[]>([]);
-  const [margin, setMargin] = useState(false);
+  const [boxes, setBoxes] = useState<Box[]>([]);
+  const [wired, setWired] = useState(false);
+  const layer = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const page = host.current!;
     const origin = page.getBoundingClientRect();
-    const says = facts(page);
-    setMargin((innerWidth - page.clientWidth) / 2 > 230);
-    setNotes(
+    setWired((innerWidth - page.clientWidth) / 2 > 200);
+    setBoxes(
       [...page.querySelectorAll<HTMLElement>('[data-note]')].map((el) => {
         const box = el.getBoundingClientRect();
         return {
-          left: box.left - origin.left - 3,
-          top: box.top - origin.top - 2,
-          width: box.width + 6,
-          height: box.height + 4,
-          text: says[el.dataset.note!],
+          id: el.dataset.note!,
+          left: box.left - origin.left - 8,
+          top: box.top - origin.top - 5,
+          width: box.width + 16,
+          height: box.height + 10,
         };
       }),
     );
+    page.dataset.xray = '';
+    return () => {
+      delete page.dataset.xray;
+    };
   }, [host]);
 
   useEffect(() => {
@@ -55,31 +75,81 @@ export default function SystemsLens({
     return () => removeEventListener('resize', onClose);
   }, [onClose]);
 
+  // Live readings go straight to the text, so the page isn't re-rendered for each one.
+  useEffect(() => {
+    if (!boxes.length) return;
+    const root = layer.current!;
+    const once = still(host.current!);
+    const shown: Record<string, string> = {};
+    const say = (id: string, text: string, pulse = true) => {
+      if (shown[id] === text) return;
+      const first = !(id in shown);
+      shown[id] = text;
+      const reading = root.querySelector(`[data-reading-of="${id}"]`);
+      if (reading) reading.textContent = text;
+      if (first || !pulse) return;
+      // Something really happened there: send a pulse down its wire.
+      root.querySelector(`[data-pulse="${id}"]`)?.animate(
+        [
+          { transform: 'scaleX(1)', transformOrigin: 'left', opacity: 1 },
+          { transform: 'scaleX(1)', transformOrigin: 'left', opacity: 0 },
+        ],
+        { duration: 700, easing: 'ease-out' },
+      );
+    };
+    Object.entries(once).forEach(([id, text]) => say(id, text));
+
+    let frames = dotStats.frames;
+    const read = () => {
+      const drawn = dotStats.frames - frames;
+      frames = dotStats.frames;
+      say('dots', drawn ? 'moving' : 'resting. Poke them');
+      const seconds = 60 - new Date().getSeconds();
+      say('time', `next minute in ${seconds} s`);
+    };
+    read();
+    const timer = setInterval(read, 250);
+    return () => clearInterval(timer);
+  }, [boxes, host]);
+
+  const bottom = boxes.length ? Math.max(...boxes.map((b) => b.top + b.height)) : 0;
+  const delay = (top: number) => `${Math.round((top / (bottom || 1)) * 900)}ms`;
+
   return (
-    <div className="text-pen pointer-events-none absolute inset-0 z-10 font-mono text-[11px] leading-3.5">
-      {notes.map(({ text, ...box }, i) => (
+    <div
+      ref={layer}
+      className="text-pen pointer-events-none absolute inset-0 z-10 font-mono text-[11px] leading-4"
+    >
+      {bottom > 0 && <i className="scan" style={{ '--to': `${bottom}px` } as CSSProperties} />}
+      {boxes.map(({ id, ...box }) => (
         <div
-          key={text}
-          className="border-pen/70 bg-pen/5 fade-in absolute border"
-          style={{ ...box, animationDelay: `${i * 60}ms` }}
+          key={id}
+          className="absolute"
+          style={{ ...box, '--wait': delay(box.top) } as CSSProperties}
         >
-          {margin ? (
-            <span
-              className="absolute top-1.5 flex items-center whitespace-nowrap"
-              // Every note starts at the same line in the margin, however wide its box is.
-              style={{ left: box.width - 1 }}
+          <i className="corners" />
+          {wired ? (
+            <div
+              className="absolute top-3 left-full flex items-center"
+              style={{ width: `calc(var(--column) + 40px - ${box.left + box.width}px)` }}
             >
-              <i
-                className="bg-pen/60 mr-1.5 h-px"
-                style={{ width: `calc(var(--column) + 24px - ${box.left + box.width}px)` }}
-              />
-              {text}
-            </span>
+              <span className="wire bg-pen/45 relative h-px grow">
+                <i
+                  data-pulse={id}
+                  className="bg-pen absolute inset-x-0 -top-px h-[3px] opacity-0"
+                />
+              </span>
+              <span className="note absolute left-full pl-2.5 whitespace-nowrap">
+                {NAMES[id]}
+                <span data-reading-of={id} className="text-mid block" />
+              </span>
+              <i className="note bg-pen absolute -right-0.5 size-[5px] rounded-full" />
+            </div>
           ) : (
             <span
-              className={`absolute whitespace-nowrap ${box.width < 160 ? 'top-1.5 left-full ml-2' : 'bg-paper right-1 bottom-full mb-[-7px] px-1'}`}
+              className={`note absolute whitespace-nowrap ${box.width < 160 ? 'top-1 left-full pl-3' : 'bg-paper right-3 bottom-full mb-[-8px] px-1.5'}`}
             >
-              {text}
+              {NAMES[id]} <span data-reading-of={id} className="text-mid" />
             </span>
           )}
         </div>

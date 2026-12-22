@@ -1,8 +1,8 @@
 import { useCallback, useState, type ReactNode, type RefObject } from 'react';
 import { PROFILES, type ProjectId } from '@/content';
 import { toggleTheme } from '@/lib/theme';
-import { useAgent } from '@/lib/use-agent';
-import { AgentAnswer, AgentCursor } from './agent-lens';
+import type { SignId } from '@/lib/signs';
+import { AgentAnswer, AgentSwarm, Thread } from './agent-lens';
 import CopyEmail from './copy-email';
 import LocalTime from './local-time';
 import ProjectLink from './project-link';
@@ -16,13 +16,23 @@ type Props = {
   lens: Lens | null;
   onLens: (lens: Lens | null) => void;
   onOpen: (id: ProjectId) => void;
-  onSign: (id: ProjectId | null) => void;
+  onSign: (id: SignId | null) => void;
 };
 
 export default function Home({ column, lens, onLens, onOpen, onSign }: Props) {
-  const agent = useAgent(lens === 'agent', column, onSign);
+  const [found, setFound] = useState(0);
+  const [answered, setAnswered] = useState(false);
   const [pointed, setPointed] = useState(0);
   const closeLens = useCallback(() => onLens(null), [onLens]);
+  const answer = useCallback(() => setAnswered(true), []);
+  const agent = lens === 'agent';
+
+  // Closing the agent, from here or from the keyboard, clears what it found.
+  if (!agent && (found || answered || pointed)) {
+    setFound(0);
+    setAnswered(false);
+    setPointed(0);
+  }
 
   const lensWord = (id: Lens, word: string) => (
     <button
@@ -39,17 +49,14 @@ export default function Home({ column, lens, onLens, onOpen, onSign }: Props) {
     <ProjectLink id={id} preview={preview} onOpen={onOpen} onPoint={onSign} />
   );
   const fact = (n: number, children: ReactNode) => (
-    <mark
-      data-fact={n}
-      className={`${agent.found >= n ? 'on' : ''} ${pointed === n ? 'pointed' : ''}`}
-    >
+    <mark data-fact={n} className={`${found >= n ? 'on' : ''} ${pointed === n ? 'pointed' : ''}`}>
       {children}
     </mark>
   );
 
   return (
     <div data-page="home">
-      <div className="space-y-5">
+      <div className="space-y-5" data-intro>
         <h1 data-note="intro">
           I’m Rahul Punia, a developer and final-year student at IIT Kharagpur. I build AI{' '}
           {lensWord('agent', 'agents')} and the {lensWord('systems', 'systems')} behind them.
@@ -81,7 +88,7 @@ export default function Home({ column, lens, onLens, onOpen, onSign }: Props) {
           .
         </p>
       </div>
-      <AgentAnswer open={lens === 'agent' && agent.done} onPoint={setPointed} />
+      <AgentAnswer open={agent && answered} onPoint={setPointed} />
       <div className="mt-5">
         <LocalTime />
       </div>
@@ -106,7 +113,8 @@ export default function Home({ column, lens, onLens, onOpen, onSign }: Props) {
         </button>
       </footer>
 
-      <AgentCursor cursor={agent.cursor} />
+      {agent && <AgentSwarm host={column} onSign={onSign} onFact={setFound} onAnswer={answer} />}
+      {agent && pointed > 0 && <Thread fact={pointed} host={column} />}
       {lens === 'systems' && <SystemsLens host={column} onClose={closeLens} />}
     </div>
   );

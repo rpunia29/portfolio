@@ -40,7 +40,7 @@ export function createDotEngine(canvas: HTMLCanvasElement): Engine {
     context.clearRect(0, 0, size, size);
     for (let i = 0; i < COUNT; i++) {
       const gap = (SIGNS[sign][i] ? 1 : 0) - lit[i];
-      lit[i] += calm ? gap : gap * 0.16;
+      lit[i] += calm ? gap : gap * (sign === 'none' ? 0.5 : 0.16);
       wave[i] *= 0.9;
       if (Math.abs(gap) > 0.01 || wave[i] > 0.02) moving = true;
       context.fillStyle = lit[i] > 0.4 ? on : off;
@@ -72,7 +72,7 @@ export function createDotEngine(canvas: HTMLCanvasElement): Engine {
   return {
     show(next) {
       sign = next;
-      canvas.style.color = next === 'hi' ? '' : projectById(next).color;
+      canvas.style.color = next === 'hi' || next === 'none' ? '' : projectById(next).color;
       wake();
     },
     poke,

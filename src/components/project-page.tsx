@@ -1,23 +1,32 @@
-import type { ReactNode } from 'react';
-import { PROJECTS, projectById, type ProjectId, type Section } from '@/content';
-import Pipeline from './pipeline';
+import { PROJECTS, projectById, type ProjectId } from '@/content';
 import ProjectLink, { ProjectName } from './project-link';
-import Shots from './shots';
+import Call from './stages/call';
+import Deeds from './stages/deeds';
+import Gates from './stages/gates';
+import Reader from './stages/reader';
+import Screens from './stages/screens';
 
-/** A label that hangs in the left margin when there is room, and sits on top when there isn't. */
-function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
+/** One picture per project, each showing what that project does. */
+function Stage({ id }: { id: ProjectId }) {
+  const { color, shots } = projectById(id);
+  if (shots) {
+    return (
+      <div className="wide my-10">
+        <Screens shots={shots} />
+      </div>
+    );
+  }
   return (
-    <section className="dashes-top relative py-7">
-      <div className="hang text-mid">{label}</div>
-      {children}
-    </section>
+    <div
+      className="wide my-10 grid min-h-105 px-5 py-9 sm:px-10"
+      style={{ background: `color-mix(in srgb, ${color} 9%, var(--paper))` }}
+    >
+      {id === 'brikby' && <Deeds />}
+      {id === 'neosophical' && <Call />}
+      {id === 'extractous-go' && <Reader />}
+      {id === 'machamp' && <Gates />}
+    </div>
   );
-}
-
-function Body({ section }: { section: Section }) {
-  if ('text' in section) return <p>{section.text}</p>;
-  if ('shots' in section) return <Shots shots={section.shots} />;
-  return <Pipeline />;
 }
 
 type Props = {
@@ -29,44 +38,51 @@ type Props = {
 
 export default function ProjectPage({ id, onOpen, onBack, onPoint }: Props) {
   const project = projectById(id);
-  const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
+  const at = PROJECTS.indexOf(project);
+  const previous = PROJECTS.at(at - 1)!;
+  const next = PROJECTS[(at + 1) % PROJECTS.length];
 
   return (
     <article data-page={id}>
-      <header className="relative pb-7">
-        <div className="hang">
-          <button
-            type="button"
-            onClick={onBack}
-            className="border-rule hover:border-ink border px-2 transition-colors"
-          >
-            ← Back
-          </button>
-        </div>
-        <div className="flex justify-between gap-5">
+      <button type="button" onClick={onBack} className="group absolute top-11 right-0 sm:top-18">
+        ← <span className="link">Home</span>
+      </button>
+      <header>
+        <div className="flex flex-wrap justify-between gap-x-5">
           <ProjectName id={id} />
-          <span className="text-mid">
-            {project.link ? (
-              <a href={project.link.href} target="_blank" rel="noopener" className="group">
-                <span className="link">{project.link.label}</span> ↗
-              </a>
-            ) : (
-              project.kind
-            )}
-          </span>
+          <span className="text-mid">{project.role}</span>
         </div>
-        <h1 tabIndex={-1} className="mt-5 text-xl leading-7 font-medium text-balance outline-none">
+        <h1
+          tabIndex={-1}
+          className="mt-4 text-[26px] leading-8 font-semibold tracking-[-0.02em] text-balance outline-none sm:text-[32px] sm:leading-10"
+        >
           {project.line}
         </h1>
       </header>
-      {project.sections.map((section) => (
-        <Row key={section.label} label={section.label}>
-          <Body section={section} />
-        </Row>
-      ))}
-      <Row label="Next">
-        <ProjectLink id={next.id} onOpen={onOpen} onPoint={onPoint} />
-      </Row>
+
+      <Stage id={id} />
+
+      <div className="space-y-5">
+        {project.story.map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+        {project.link && (
+          <p>
+            <a href={project.link.href} target="_blank" rel="noopener" className="group">
+              <span className="link">{project.link.label}</span> ↗
+            </a>
+          </p>
+        )}
+      </div>
+
+      <nav className="mt-14 flex justify-between gap-5" aria-label="Projects">
+        <span>
+          ← <ProjectLink id={previous.id} onOpen={onOpen} onPoint={onPoint} />
+        </span>
+        <span>
+          <ProjectLink id={next.id} onOpen={onOpen} onPoint={onPoint} /> →
+        </span>
+      </nav>
     </article>
   );
 }

@@ -6,6 +6,7 @@ import ProjectPage from './components/project-page';
 import Shortcuts from './components/shortcuts';
 import type { ProjectId } from './content';
 import { prefersReducedMotion } from './lib/motion';
+import type { SignId } from './lib/signs';
 import { toggleTheme } from './lib/theme';
 import { usePage } from './lib/use-page';
 import './index.css';
@@ -14,7 +15,7 @@ function App() {
   const column = useRef<HTMLElement>(null);
   const { page, go } = usePage();
   const [lens, setLens] = useState<Lens | null>(null);
-  const [pointed, setPointed] = useState<ProjectId | null>(null);
+  const [pointed, setPointed] = useState<SignId | null>(null);
   const [help, setHelp] = useState(false);
 
   const open = useCallback(
