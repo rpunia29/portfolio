@@ -22,7 +22,10 @@ const toggleTheme = async () => {
   const r = $('[data-theme-toggle]')?.getBoundingClientRect();
   const x = r ? r.left + r.width / 2 : innerWidth / 2, y = r ? r.top + r.height / 2 : 0;
   const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  await document.startViewTransition(() => setTheme(dark)).ready;
+  root.classList.add('th');
+  const t = document.startViewTransition(() => setTheme(dark));
+  t.finished.then(() => root.classList.remove('th'));
+  await t.ready;
   root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
     { duration: 600, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' });
 };

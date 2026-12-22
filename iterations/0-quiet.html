@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rahul Punia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mid:#707070;--rule:#e4e4e4;--soft:#f5f5f5;--orange:#d9480f;--blue:#1d4ed8;--purple:#7c3aed;--teal:#0b7a75;--green:#15803d;--pen:#d6336c}
+:root.dark{color-scheme:dark;--bg:#0e0e10;--ink:#ededed;--mid:#929292;--rule:#2b2b2e;--soft:#19191c;--orange:#ff8f5c;--blue:#86adff;--purple:#bb9bff;--teal:#4fd1c5;--green:#6fd693;--pen:#ff7eaa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{background:var(--bg);color:var(--ink);font:450 15px/24px Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{width:min(560px,100% - 40px);margin:auto;padding:72px 0 96px;position:relative}main[hidden]{display:none}
+p{text-wrap:pretty}main>p+p,.rep+p,.row p+p{margin-top:20px}ul{list-style:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+a,.u{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color .15s}a:hover,.u:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:1px}::selection{background:var(--ink);color:var(--bg)}
+.mid{color:var(--mid)}hr{height:1px;border:0;margin:44px 0;background:linear-gradient(90deg,var(--rule) 55%,transparent 0) 0 0/11px 1px}
+#dots{display:block;width:65px;height:65px;margin-bottom:36px;cursor:pointer}
+.nm{color:var(--c);white-space:nowrap}.nm svg{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.lens{text-decoration-style:dotted;text-decoration-color:var(--mid)}.lens[aria-pressed=true]{color:var(--pen);text-decoration-color:currentColor}
+/* The list, with one highlight that glides between rows */
+.li{position:relative;margin:0 -10px}.li a,.li div.r{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:4px 10px;text-decoration:none}.li time{color:var(--mid);font-variant-numeric:tabular-nums;white-space:nowrap}.li b{font-weight:450}.li a b{border-bottom:1px solid var(--rule);transition:border-color .15s}.li a:hover b{border-color:currentColor}
+.li>i{position:absolute;left:0;right:0;top:0;background:var(--soft);opacity:0;transition:transform .2s cubic-bezier(.22,1,.36,1),height .2s,opacity .15s}.li>i.on{opacity:1}.li>i.snap{transition:opacity .15s}
+.ft{margin-top:44px;font-size:13px;color:var(--mid);display:flex;flex-wrap:wrap;gap:4px 18px}kbd{display:inline-block;min-width:20px;padding:2px 5px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;font:500 11px/14px 'JetBrains Mono',ui-monospace,monospace;text-align:center;color:var(--ink)}
+.pk{position:fixed;left:0;top:0;z-index:20;width:320px;border:1px solid var(--rule);box-shadow:0 12px 32px rgb(0 0 0/.14);opacity:0;transition:opacity .15s;pointer-events:none;display:block}.pk.on{opacity:1}
+.help{position:fixed;right:20px;bottom:20px;z-index:30;width:270px;padding:14px 16px;background:var(--bg);border:1px solid var(--rule);box-shadow:0 12px 32px rgb(0 0 0/.12);font-size:13px}.help[hidden]{display:none}.help div{display:grid;grid-template-columns:64px 1fr;padding:3px 0}
+/* The agent */
+.bot{position:absolute;left:0;top:0;z-index:12;pointer-events:none;color:var(--pen);transition:transform .55s cubic-bezier(.5,0,.2,1),opacity .2s;opacity:0}.bot.on{opacity:1}.bot svg{display:block;width:18px;height:18px}.bot span{position:absolute;left:14px;top:15px;background:var(--pen);color:var(--bg);font-size:12px;line-height:20px;padding:0 6px;white-space:nowrap}
+mark{color:inherit;background:linear-gradient(color-mix(in srgb,var(--pen) 22%,transparent) 0 0) 0 0/0 100% no-repeat;transition:background-size .45s ease-out;-webkit-box-decoration-break:clone;box-decoration-break:clone}mark.on{background-size:100% 100%}mark.hot{background-color:color-mix(in srgb,var(--pen) 25%,transparent)}
+.rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1)}.rep.on{grid-template-rows:1fr}.rep>div{overflow:hidden}.rep p{margin-top:20px;border-left:2px solid var(--pen);padding-left:14px}.rep .q{color:var(--mid)}.rep button{color:var(--pen);font:500 12px/1 'JetBrains Mono',monospace;padding:4px 2px}
+/* The systems underneath */
+.sy{position:absolute;z-index:11;pointer-events:none;color:var(--pen);font:500 11px/14px 'JetBrains Mono',ui-monospace,monospace;animation:in .3s both}.sy.b{border:1px solid color-mix(in srgb,var(--pen) 70%,transparent);background:color-mix(in srgb,var(--pen) 6%,transparent)}.sy.l{height:1px;background:color-mix(in srgb,var(--pen) 60%,transparent)}.sy.t{background:var(--bg);padding:0 4px}@keyframes in{from{opacity:0}}
+/* Project pages */
+.case{width:min(760px,100% - 40px)}.row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 32px;padding:28px 0;background:linear-gradient(90deg,var(--rule) 55%,transparent 0) 0 0/11px 1px repeat-x}.row:first-child{background:none;padding-top:0}.row>:first-child{color:var(--mid)}.row h1{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-.012em;text-wrap:balance;margin-top:20px}.bk{justify-self:start;align-self:start;border:1px solid var(--rule);padding:0 9px;transition:border-color .15s}.bk:hover{border-color:var(--ink)}.top{display:flex;justify-content:space-between;gap:20px}
+.sh{border:1px solid var(--rule);display:block;width:100%;height:auto;aspect-ratio:11/7;background:var(--soft)}.tb{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}.tb button{color:var(--mid)}.tb [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.st{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:20px;align-items:center}.st li{padding:4px 10px;border:1px solid var(--rule);transition:.2s}.st li:not(:last-child){margin-right:22px;position:relative}.st li:not(:last-child)::after{content:"→";position:absolute;right:-25px;color:var(--mid)}.st .ok{border-color:var(--green);color:var(--green)}.st .no{border-color:var(--orange);color:var(--orange)}
+.fm{position:relative;overflow:hidden;--x:36%;border:1px solid var(--rule)}
+::view-transition-old(root){animation:o .14s both}::view-transition-new(root){animation:n .28s .05s both}::view-transition-group(nm){animation-duration:.38s;animation-timing-function:cubic-bezier(.22,1,.36,1)}@keyframes o{to{opacity:0}}@keyframes n{from{opacity:0}}
+.th::view-transition-old(root),.th::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(max-width:640px){main{padding-top:44px}.row{grid-template-columns:minmax(0,1fr)}.li a,.li div.r{padding-block:7px}body{font-size:16px;line-height:25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}}
+</style></head><body>
+<main id="home"></main><main class="case" id="case" hidden></main>
+<script src="shared/content.js"></script><script src="shared/base.js"></script>
+<script>
+const ICON = { brikby: 'M1 13V6l6-5 6 5v7H9V9H5v4z', neosophical: 'M1 5h2v4H1zM4.500 2h2v10h-2zM8 4h2v6H8zM11.500 6h2v2h-2z', disha: 'M7 0a5 5 0 0 1 5 5c0 3.500-5 9-5 9S2 8.500 2 5a5 5 0 0 1 5-5zm0 3a2 2 0 1 0 .01 0z', extractous: 'M2 0h6l4 4v10H2zM4 6v1h6V6zM4 9v1h6V9z', machamp: 'M7 0l6 2v5c0 4-3 6-6 7-3-1-6-3-6-7V2zM3.500 7 6 9.500 10.500 5 9.500 4 6 7.500 4.500 6z' };
+const W = Object.fromEntries(ME.work.map((x) => [x.id, x]));
+const nm = (id) => `<a class="nm" style="--c:var(--${W[id].col})" href="#${id}" data-open="${id}" data-dots="${id}"><svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${ICON[id]}"/></svg>${W[id].name}</a>`;
+const cp = `<button class="u" data-copy title="Copy">${ME.email}</button>`;
+const LIST = [['API Gateway', 'a small gateway in Go', '2025', ME.more[0][2]], ['Form Builder', 'click a form together, copy the React code', '2025', ME.more[1][2], 'form-builder'], ['Devmetrics', 'coding stats inside VS Code', '2025', ME.more[2][2]], ['Jobfynder', 'a job board with live chat', '2024'], ['OpenSoft', 'AI features for a well-being assistant', '2025'], ['Inter IIT Tech Meet', 'a backend that flies real drones', '2024'], ['GirlScript Summer of Code', 'leaderboards, open source', '2024']];
+const home = $('#home'), cas = $('#case');
+home.innerHTML = `<canvas id="dots" role="img" aria-label="hi, in dots"></canvas>
+<p>I’m Rahul Punia, a developer and final-year student at IIT Kharagpur. I build AI <button class="u lens" data-lens="agent" aria-pressed="false">agents</button> and the <button class="u lens" data-lens="system" aria-pressed="false">systems</button> behind them.</p>
+<p>Right now I’m at ${nm('brikby')}, <mark data-m="1">leading an agent</mark> that finds out who really owns a piece of land.</p>
+<p>Before that I was at ${nm('neosophical')}, where I built a virtual office and an agent that turns calls into tasks.</p>
+<p>I also make ${nm('disha')}, <mark data-m="2">a journey planner for Indian trains</mark>, ${nm('extractous')}, <mark data-m="3">a library</mark> that pulls the text out of almost any file, and ${nm('machamp')}, my attempt at formally verified MCP servers.</p>
+<p>Write to me at ${cp}, or find me on ${ME.links.map(([t, u]) => ext(u, t)).join(', ').replace(/, (?=[^,]*$)/, ' and ')}.</p>
+<div class="rep" aria-live="polite"><div></div></div>
+<p class="mid" id="time"></p><hr>
+<ul class="li">${LIST.map(([n, d, y, u, pic]) => `<li><${u ? `a href="${u}" target="_blank" rel="noopener"${pic ? ` data-peek="${pic}"` : ''}` : 'div class="r"'}><span><b>${n}</b><span class="mid">, ${d}</span></span><time>${y}</time></${u ? 'a' : 'div'}></li>`).join('')}<i></i></ul>
+<div class="ft"><span>Press <kbd>?</kbd> for shortcuts.</span><button class="u" data-theme-toggle>Light or dark</button></div>`;
+
+/* The dots: a small sign that shows whatever you are pointing at. */
+const PIX = {
+  hi: '.............|.#.......##..|.#.......##..|.#...........|.#.......##..|.#.###...##..|.##..##..##..|.#....#..##..|.#....#..##..|.#....#..##..|.#....#..##..|.............|.............',
+  brikby: '......#......|.....###.....|....##.##....|...##...##...|..##.....##..|.##.......##.|###.......###|.#.........#.|.#...###...#.|.#...#.#...#.|.#...#.#...#.|.#...#.#...#.|.###########.',
+  neosophical: '.............|.###########.|#...........#|#.#.........#|#.#..#...#..#|#.#..#.#.#..#|#.#.##.#.##.#|#.#..#.#.#..#|#...........#|.###.#######.|...#.#.......|...##........|...#.........',
+  disha: '....#####....|...##...##...|..##.....##..|..#...#...#..|..#..###..#..|..#...#...#..|..##.....##..|...#.....#...|...##...##...|....#...#....|....##.##....|.....###.....|......#......',
+  extractous: '..#######....|..#.....##...|..#.....###..|..#.......#..|..#.####..#..|..#.......#..|..#.#####.#..|..#.......#..|..#.#####.#..|..#.......#..|..#.###...#..|..#.......#..|..#########..',
+  machamp: '......#......|....##.##....|.###.....###.|.#.........#.|.#.......#.#.|.#......##.#.|.#.#...##..#.|.#.##.##...#.|..#.###...#..|..##.#...##..|...##...##...|....##.##....|......#......',
+};
+const ON = Object.fromEntries(Object.entries(PIX).map(([k, v]) => [k, [...v.replaceAll('|', '')].map((c) => c === '#')])), COL = { hi: '--ink', ...Object.fromEntries(ME.work.map((x) => [x.id, `--${x.col}`])) };
+const cv = $('#dots'), A = Array(169).fill(0), wave = Array(169).fill(0); let g, show = 'hi', raf = 0, frames = 0;
+const dots = () => {
+  raf = 0; frames++; const w = cv.clientWidth, c = w / 13; g.clearRect(0, 0, w, w); let busy = false; const col = css(COL[show]), off = css('--rule');
+  for (let i = 0; i < 169; i++) { const t = ON[show][i] ? 1 : 0, d = t - A[i]; A[i] += calm ? d : d * .16; wave[i] *= .9; if (Math.abs(d) > .01 || wave[i] > .02) busy = true; g.fillStyle = A[i] > .4 ? col : off; g.beginPath(); g.arc((i % 13 + .5) * c, (Math.floor(i / 13) + .5) * c, c * (.17 + .27 * A[i] + .2 * wave[i]), 0, 7); g.fill(); }
+  if (busy) raf = requestAnimationFrame(dots);
+};
+const kick = () => { raf ||= requestAnimationFrame(dots); }, sign = (id) => { show = id || 'hi'; kick(); };
+[g] = fit(cv); kick(); onTheme(kick);
+const ripple = (x, y) => { if (!calm) for (let i = 0; i < 169; i++) setTimeout(() => { wave[i] = 1; kick(); }, Math.hypot(i % 13 - x, Math.floor(i / 13) - y) * 34); };
+cv.onclick = (e) => { const r = cv.getBoundingClientRect(); ripple((e.clientX - r.left) / 5, (e.clientY - r.top) / 5); };
+cv.onpointermove = (e) => { const r = cv.getBoundingClientRect(), i = Math.floor((e.clientX - r.left) / 5) + 13 * Math.floor((e.clientY - r.top) / 5); if (i >= 0 && i < 169) { wave[i] = 1; kick(); } };
+$$('[data-dots]').forEach((a) => { a.onpointerenter = a.onfocus = () => sign(a.dataset.dots); a.onpointerleave = a.onblur = () => sign(); });
+setTimeout(() => ripple(1, 1), 500);
+
+/* The time, for both of us */
+const at = (z) => new Date().toLocaleTimeString('en-US', { timeZone: z, hour: 'numeric', minute: '2-digit' }).toLowerCase();
+const now = () => { const a = at('Asia/Kolkata'), b = at(); $('#time').textContent = a === b ? `It’s ${a} for me.` : `It’s ${a} for me, ${b} for you.`; }; now(); setInterval(now, 15000);
+
+/* Gliding highlight and screenshot peek */
+const li = $('.li'), hl = $('.li>i');
+li.onpointerover = (e) => { const r = e.target.closest('a,.r'); if (!r || e.pointerType !== 'mouse') return; hl.classList.toggle('snap', !hl.classList.contains('on')); hl.style.height = `${r.offsetHeight}px`; hl.style.transform = `translateY(${r.parentNode.offsetTop}px)`; void hl.offsetWidth; hl.classList.remove('snap'); hl.classList.add('on'); }; li.onpointerleave = () => hl.classList.remove('on');
+const pk = Object.assign(new Image(), { className: 'pk', alt: '' }); document.body.append(pk); let px = 0, py = 0, tx = 0, ty = 0, pr = 0;
+const follow = () => { pr = 0; px += (tx - px) * (calm ? 1 : .24); py += (ty - py) * (calm ? 1 : .24); pk.style.transform = `translate(${px}px,${py}px)`; if (Math.abs(tx - px) + Math.abs(ty - py) > .4) pr = requestAnimationFrame(follow); };
+const peek = (a, src) => { a.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; tx = e.clientX + 340 > innerWidth ? e.clientX - 338 : e.clientX + 18; ty = e.clientY + 230 > innerHeight ? e.clientY - 222 : e.clientY + 18; if (!pk.classList.contains('on')) { px = tx; py = ty; pk.src = `img/${src}.jpg`; pk.decode().then(() => a.matches(':hover') && pk.classList.add('on'), () => {}); } pr ||= requestAnimationFrame(follow); }); a.addEventListener('pointerleave', () => pk.classList.remove('on')); };
+$$('[data-peek]').forEach((a) => peek(a, a.dataset.peek)); peek($('[data-open=disha]'), 'rail-disha');
+
+/* Two lenses. "agents" sends one across this page; "systems" shows what is running under it. */
+const box = (e) => { const r = e.getBoundingClientRect(), o = home.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; };
+let lens = null, run = 0; const rep = $('.rep'), bot = document.createElement('div'); bot.className = 'bot'; bot.innerHTML = '<svg viewBox="0 0 18 18"><path d="M2 2l5 14 2.500-6L16 7.500z" fill="currentColor"/></svg><span></span>'; home.append(bot);
+const off = () => { lens = null; run++; $$('.sy').forEach((e) => e.remove()); $$('mark').forEach((m) => m.classList.remove('on', 'hot')); bot.classList.remove('on'); rep.classList.remove('on'); $$('.lens').forEach((b) => b.setAttribute('aria-pressed', false)); sign(); };
+const LENS = {
+  async agent() {
+    const me = run, nap = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms)), go = (e, t, end) => { const r = e.getClientRects(), q = r[end ? r.length - 1 : 0], o = home.getBoundingClientRect(); bot.style.transform = `translate(${Math.min((end ? q.right : q.left) - o.left, home.clientWidth - 110)}px,${q.top - o.top + 10}px)`; $('span', bot).textContent = t; };
+    go($('[data-lens=agent]'), 'Reading'); bot.classList.add('on'); await nap(500);
+    for (const [n, id, t] of [[1, 'brikby', 'Builds agents?'], [2, 'disha', 'Ships things?'], [3, 'extractous', 'Shares code?']]) { if (me !== run) return; const m = $(`[data-m="${n}"]`); sign(id); go(m, t); await nap(750); if (me !== run) return; m.classList.add('on'); go(m, 'Found it', 1); await nap(700); }
+    if (me !== run) return; sign();
+    $('div', rep).innerHTML = `<p><span class="q">Should you talk to Rahul?</span><br>Yes. Leads an agent at work <button data-ev="1">[1]</button>, runs a live product <button data-ev="2">[2]</button> and publishes open source <button data-ev="3">[3]</button>.</p>`;
+    $$('[data-ev]').forEach((b) => { const m = $(`[data-m="${b.dataset.ev}"]`); b.onpointerenter = b.onfocus = () => m.classList.add('hot'); b.onpointerleave = b.onblur = () => m.classList.remove('hot'); });
+    rep.classList.add('on'); go($('#time'), 'Done'); await nap(900); if (me === run) bot.classList.remove('on');
+  },
+  system() {
+    rep.style.transition = 'none'; void rep.offsetHeight; setTimeout(() => (rep.style.transition = ''));
+    const R = performance.getEntriesByType('resource'), kb = R.reduce((s, r) => s + (r.decodedBodySize || 0), performance.getEntriesByType('navigation')[0]?.decodedBodySize || 0) / 1024, fp = performance.getEntriesByName('first-contentful-paint')[0];
+    const roomy = (innerWidth - home.clientWidth) / 2 > 230, W = home.clientWidth;
+    const note = (e, t) => { const b = box(e); const f = document.createElement('div'); f.className = 'sy b'; f.style.cssText = `left:${b.x - 3}px;top:${b.y - 2}px;width:${b.w + 6}px;height:${b.h + 4}px`; home.append(f); const l = document.createElement('div'); l.className = 'sy t'; l.textContent = t; if (roomy) { const n = document.createElement('div'); n.className = 'sy l'; n.style.cssText = `left:${b.x + b.w + 3}px;top:${b.y + 12}px;width:${W + 20 - b.x - b.w}px`; home.append(n); l.style.cssText = `left:${W + 22}px;top:${b.y + 5}px;width:210px`; } else l.style.cssText = `right:0;top:${b.y - 13}px`; home.append(l); };
+    const P = $$('#home>p');
+    note(cv, `169 dots, ${frames} frames drawn`); note(P[0], fp ? `on screen in ${Math.round(fp.startTime)} ms` : 'plain HTML'); note($('#time'), 'checked every 15 seconds'); note(li, `${$$('#home *').length} elements in all`);
+    note($('.ft'), `${R.length + 1} files, ${Math.round(kb)} kB, no framework`);
+  },
+};
+const look = (k) => { const same = lens === k; off(); if (same) return; lens = k; $(`[data-lens=${k}]`).setAttribute('aria-pressed', true); LENS[k](); };
+$$('.lens').forEach((b) => (b.onclick = () => look(b.dataset.lens))); addEventListener('resize', () => lens === 'system' && off());
+
+/* Project pages */
+const img = (n, a) => `<img class="sh" src="img/${n}.jpg" alt="${a}" width="1100" height="700">`;
+const CASE = {
+  brikby: [['The problem', 'Before a lender gives a loan against a property, somebody has to work out who really owns it. That means old deeds, government records and a lot of careful reading.'], ['The agent', 'It reads the deeds, searches the records and writes a report. Every finding points back to the page it came from, so a person can check it.']],
+  neosophical: [['The office', 'Video calls, sign-on and tasks in one place, running on the company’s own servers.'], ['The agent', 'It sits in on a call and listens for things people agree to do. When the call ends, they’re already on the board.']],
+  disha: [['What it does', 'Tell it where you’re going and it works out the trains, using where they are right now and not only the timetable.'], ['A look', `<div id="shots">${img('rail-disha', 'Rail Disha home page')}<div class="tb"><button aria-pressed="true" data-s="rail-disha">Home</button><button aria-pressed="false" data-s="rail-disha-route">Between two cities</button><button aria-pressed="false" data-s="rail-disha-map">Live map</button></div></div>`], ['Made by', 'Just me, from the data to the design.']],
+  extractous: [['What it does', 'Give it a PDF, a spreadsheet or a photo of a page and you get plain text back.'], ['How', 'The heavy work happens in Rust, but you only ever see Go.']],
+  machamp: [['The idea', 'An MCP server connects an agent to somebody else’s system, and those break without warning. Machamp is my attempt at making that safe. The portal’s state, the assumptions and the parsers are all formally checked, and the parsers are fuzz tested too.'], ['Try it', '<p><button class="u" data-send="1">Send good data</button> or <button class="u" data-send="0">send bad data</button>.</p><ol class="st" style="list-style:none"><li>Portal</li><li>Assumptions</li><li>Parser</li><li>Agent</li></ol>']],
+};
+let bad = 0, sending = 0;
+const page = (id) => { const x = W[id], ids = ME.work.map((q) => q.id), nx = ids[(ids.indexOf(id) + 1) % 5];
+  cas.innerHTML = `<div class="row"><button class="bk" data-back>← Back</button><div><div class="top"><span class="nm" style="--c:var(--${x.col});view-transition-name:nm">${x.name}</span><span class="mid">${x.url ? ext(x.url, x.url.replace(/https:\/\/(github.com\/rpunia29\/)?/, '') + ' ↗') : x.kind}</span></div><h1>${x.line}</h1></div></div>${CASE[id].map(([a, b]) => `<div class="row"><span>${a}</span><div>${b.startsWith('<') ? b : `<p>${b}</p>`}</div></div>`).join('')}<div class="row"><span>Next</span><div>${nm(nx)}</div></div>`;
+  $$('.tb button', cas).forEach((b) => (b.onclick = () => { $('.sh', cas).src = `img/${b.dataset.s}.jpg`; $$('.tb button', cas).forEach((q) => q.setAttribute('aria-pressed', q === b)); }));
+  $$('[data-send]', cas).forEach((b) => (b.onclick = async () => { const me = ++sending, L = $$('.st li', cas), stop = b.dataset.send === '1' ? 9 : bad++ % 3; L.forEach((l) => (l.className = '')); for (let i = 0; i < 4; i++) { await new Promise((r) => setTimeout(r, calm ? 0 : 320)); if (me !== sending) return; L[i].className = i === stop ? 'no' : 'ok'; if (i === stop) return; } })); };
+let cur = null, y0 = 0;
+const swap = (id, link) => { const f = () => { off(); if (link) link.style.viewTransitionName = ''; const old = cur; if (!cur) y0 = scrollY; cur = id; home.hidden = !!id; cas.hidden = !id; pk.classList.remove('on'); if (id) { page(id); scrollTo(0, 0); } else { scrollTo(0, y0); const a = $(`#home [data-open=${old}]`); if (a) { a.style.viewTransitionName = 'nm'; setTimeout(() => (a.style.viewTransitionName = ''), 600); } } }; if (calm || !document.startViewTransition) return f(); if (link) link.style.viewTransitionName = 'nm'; document.startViewTransition(f); };
+const route = () => { const h = location.hash.slice(1), id = W[h] ? h : null; if (id !== cur) swap(id, id && !cur ? $(`#home [data-open=${id}]`) : null); };
+addEventListener('popstate', route); document.addEventListener('click', (e) => { const a = e.target.closest('[data-open]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); history.pushState(null, '', `#${a.dataset.open}`); route(); } if (e.target.closest('[data-back]')) back(); });
+const back = () => { history.pushState(null, '', location.pathname + '#'); route(); }; if (W[location.hash.slice(1)]) route();
+
+/* Keyboard */
+const help = document.createElement('div'); help.className = 'help'; help.hidden = true; help.innerHTML = [['j k', 'Next and previous link'], ['a', 'Send the agent'], ['s', 'Show the systems'], ['t', 'Light or dark'], ['h', 'Home'], ['?', 'Show or hide this']].map(([k, t]) => `<div><span>${k.split(' ').map((q) => `<kbd>${q}</kbd>`).join(' ')}</span>${t}</div>`).join(''); document.body.append(help);
+addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key; if (k === '?') help.hidden = !help.hidden; else if (k === 'Escape') { if (!help.hidden) help.hidden = true; else if (lens) off(); else if (cur) back(); } else if (k === 'h' && cur) back(); else if ((k === 'a' || k === 's') && !cur) { scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); look(k === 'a' ? 'agent' : 'system'); } else if (k === 'j' || k === 'k') { const L = $$('a,button', cur ? cas : home).filter((q) => q.offsetParent), i = L.indexOf(document.activeElement); L[Math.max(0, Math.min(L.length - 1, i + (k === 'j' ? 1 : -1)))].focus(); } });
+</script></body></html>

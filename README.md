@@ -38,4 +38,4 @@ pnpm deploy   # build + wrangler deploy to Cloudflare
 
 ## Design takes
 
-`iterations/` holds five static prototypes of a redesign. They are not part of the build. Serve that folder and open `index.html`.
+`iterations/` holds six static prototypes of a redesign. They are not part of the build. Serve that folder and open `index.html`.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Five portfolio takes</title>
-<meta name="claude:search" content="Five interactive design takes on a developer's portfolio site, switched from a strip along the top. Dots, Prose, Screens, Drawings and Names share the same short words, each with its own layout and one visual idea. Prototype comparison, personal website mock-ups.">
+<meta name="claude:search" content="Six interactive design takes on a developer's portfolio site, switched from a strip along the top. Quiet, Dots, Prose, Screens, Drawings and Names share the same short words, each with its own layout and one visual idea. Prototype comparison, personal website mock-ups.">
 <style>
 :root{--bg:#faf9f6;--ink:#141414;--mid:#5c5b57;--rule:#dcdad3}
 :root.dark{--bg:#0d0d10;--ink:#f1f0ec;--mid:#a09f9b;--rule:#2a2a2f;color-scheme:dark}
@@ -16,15 +16,15 @@ iframe{flex:1;width:100%;border:0;display:block}
 <nav aria-label="Takes"></nav>
 <iframe title="Portfolio take"></iframe>
 <script>{
-const V=['dots','prose','screens','drawings','names'],nav=document.querySelector('nav'),f=document.querySelector('iframe'),R=document.documentElement;
+const V=['quiet','dots','prose','screens','drawings','names'],nav=document.querySelector('nav'),f=document.querySelector('iframe'),R=document.documentElement;
 let dark,cur;
 const read=()=>R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
 const paint=()=>R.classList.toggle('dark',dark);
 dark=read();paint();
-nav.innerHTML=V.map((v,i)=>`<a href="#${v}">${i+1} ${v[0].toUpperCase()+v.slice(1)}</a>`).join('');
+nav.innerHTML=V.map((v,i)=>`<a href="#${v}">${v[0].toUpperCase()+v.slice(1)}</a>`).join('');
 const show=()=>{const v=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];if(v===cur)return;cur=v;
  [...nav.children].forEach((a,i)=>V[i]===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- const n=document.createElement('iframe');n.title=`Portfolio take: ${v}`;n.allow='clipboard-write';n.src=`${V.indexOf(v)+1}-${v}.html#${dark?'dark':'light'}`;document.querySelector('iframe').replaceWith(n);n.onload=()=>n.contentWindow.focus()};
+ const n=document.createElement('iframe');n.title=`Portfolio take: ${v}`;n.allow='clipboard-write';n.src=`${V.indexOf(v)}-${v}.html#${dark?'dark':'light'}`;document.querySelector('iframe').replaceWith(n);n.onload=()=>n.contentWindow.focus()};
 const step=d=>location.hash=V[(V.indexOf(cur)+d+V.length)%V.length];
 addEventListener('hashchange',show);
 addEventListener('message',e=>{if(e.source!==document.querySelector('iframe').contentWindow)return;const m=e.data||{};if('dark'in m){dark=m.dark;paint()}if(m.step)step(m.step)});
